@@ -51,7 +51,8 @@ test('WebGL unavailable: all stages shown, html.no-gl', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveClass(/(^|\s)no-gl(\s|$)/);
   // Static fallback renders each stage as "STAGE n/6 · <label>" in #pipeline .stage-list.
-  const items = page.locator('#pipeline .stage-list li');
+  // Direct children only: each stage also nests its tool chips as <li>.
+  const items = page.locator('#pipeline .stage-list > li');
   await expect(items).toHaveCount(STAGES.length);
   for (const [i, name] of STAGES.entries()) {
     await expect(items.nth(i)).toBeVisible();
