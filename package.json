@@ -1,31 +1,44 @@
 {
-  "name": "cryoportfe",
+  "name": "portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit false && vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && gh-pages -d dist"
+    "size": "size-limit",
+    "test": "playwright test"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.4",
-    "echarts": "^5.6.0",
-    "js-cookie": "^3.0.5",
-    "lucide-vue-next": "^0.503.0",
-    "pinia": "^3.0.2",
-    "tailwindcss": "^4.1.4",
-    "vue": "^3.5.13",
-    "vue-echarts": "^7.0.3",
-    "vue-router": "^4.5.0"
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.2.2",
-    "@vue/tsconfig": "^0.7.0",
-    "gh-pages": "^6.3.0",
-    "typescript": "~5.7.2",
-    "vite": "^6.3.1",
-    "vue-tsc": "^2.2.8"
-  }
+    "@playwright/test": "^1.65.2",
+    "@size-limit/file": "^14.3.0",
+    "@types/three": "^0.187.0",
+    "size-limit": "^14.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "size-limit": [
+    {
+      "name": "entry JS",
+      "path": "dist/assets/index-*.js",
+      "limit": "20 kB",
+      "gzip": true
+    },
+    {
+      "name": "all JS (entry + lazy 3D chunks)",
+      "path": "dist/assets/*.js",
+      "limit": "200 kB",
+      "gzip": true
+    },
+    {
+      "name": "CSS",
+      "path": "dist/assets/*.css",
+      "limit": "12 kB",
+      "gzip": true
+    }
+  ]
 }

@@ -1,13 +1,34 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/images/CryoPort.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CryoPort by Hiepie</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+  <title>Hieu Le · Senior Platform Engineer · DevSecOps</title>
+  <meta name="description" content="Hieu Le, Senior Platform Engineer and DevSecOps: Kubernetes, GitOps and security automation for regulated, multi-cloud platforms." />
+  <meta name="theme-color" content="#05080a" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <noscript>
+    <p class="panel noscript">JavaScript is disabled, so the interactive 3D version is off. The full CV is available as a
+      <a href="%BASE_URL%Hieu_Le_CV.pdf">PDF download</a>.</p>
+  </noscript>
+  <main id="app" tabindex="-1">
+    <header class="hero panel">
+      <p class="prompt"><span class="pr">$</span> whoami</p>
+      <h1>Hieu Le</h1>
+      <p class="title">Senior Platform Engineer · DevSecOps</p>
+      <p class="btns">
+        <a class="btn primary" href="%BASE_URL%Hieu_Le_CV.pdf" download>Download CV (PDF)</a>
+        <a class="btn" href="https://www.linkedin.com/in/hieule148/" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn" href="mailto:lehieu.jo@gmail.com">lehieu.jo@gmail.com</a>
+      </p>
+    </header>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
 </html>
