@@ -9,14 +9,52 @@ export const profile = {
   cv: 'Hieu_Le_CV.pdf',
 }
 
-export interface Stage { id: string; label: string; tools: string[] }
+// DRAFT: the achieved / helps / benefit lines are written only from facts already in this file and the CV (no figures invented).
+// The author must confirm each one before it is treated as evidence (see PRODUCT.md).
+export interface Stage { id: string; label: string; demo: string; achieved: string; helps: string; benefit: string; tools: string[] }
 export const stages: Stage[] = [
-  { id: 'code', label: 'Code', tools: ['Python', 'FastAPI', 'TypeScript', 'Kotlin', 'Spring'] },
-  { id: 'build', label: 'Build', tools: ['Docker', 'GitHub Actions', 'GitLab CI', 'Jenkins'] },
-  { id: 'scan', label: 'Scan', tools: ['Trivy', 'SonarQube', 'Renovate', 'KMS', 'Secret management'] },
-  { id: 'deploy', label: 'Deploy', tools: ['Terraform', 'Helm', 'Kustomize', 'ArgoCD', 'GitOps'] },
-  { id: 'run', label: 'Run', tools: ['Kubernetes', 'Istio', 'AWS EKS', 'Azure', 'StackIT'] },
-  { id: 'observe', label: 'Observe', tools: ['Prometheus', 'Grafana', 'ELK', 'Promtail'] },
+  {
+    id: 'code', label: 'Code', demo: 'git push → pull request → review',
+    achieved: 'Built Python/FastAPI services between applications and the LLM, Kotlin/Spring Boot backends and React/TypeScript frontends.',
+    helps: 'Application code and the platform it runs on are designed together, not handed over.',
+    benefit: 'An LLM system in production on Azure Foundry and StackIT, behind a FastAPI service layer.',
+    tools: ['Python', 'FastAPI', 'TypeScript', 'Kotlin', 'Spring'],
+  },
+  {
+    id: 'build', label: 'Build', demo: 'docker build → image tagged → pushed',
+    achieved: 'Automated the image lifecycle from build to provisioning in Docker and Kubernetes, with CI/CD on GitLab, Jenkins and GitHub Actions.',
+    helps: 'The pipeline produces every release, so every build takes the same path.',
+    benefit: 'Repeatable releases. On the Sonepar app, the Jenkins and GitLab pipelines also cut build failures.',
+    tools: ['Docker', 'GitHub Actions', 'GitLab CI', 'Jenkins'],
+  },
+  {
+    id: 'scan', label: 'Scan', demo: 'trivy image → finding → patched, gate passes',
+    achieved: 'Put Trivy and SonarQube on every build, automated code-security and license checks, and added Renovate, KMS-backed encryption and managed secrets.',
+    helps: 'Checks run on every change, not at the end. Nothing sensitive lives in git.',
+    benefit: 'Vulnerable images and code stop at the gate, before they reach a cluster.',
+    tools: ['Trivy', 'SonarQube', 'Renovate', 'KMS', 'Secret management'],
+  },
+  {
+    id: 'deploy', label: 'Deploy', demo: 'argocd sync → rolling update, replica by replica',
+    achieved: 'Delivered hardened Kubernetes through GitOps (ArgoCD, Helm, Kustomize), with Terraform for infrastructure on StackIT, Azure and AWS.',
+    helps: 'Git is the source of truth: every change to an environment is reviewed, versioned and reproducible.',
+    benefit: 'Design contributions won customer architecture approval for the AI Approval System.',
+    tools: ['Terraform', 'Helm', 'Kustomize', 'ArgoCD', 'GitOps'],
+  },
+  {
+    id: 'run', label: 'Run', demo: 'pod crashes → Kubernetes recreates it',
+    achieved: 'Owned the EKS architecture (Helm, Istio) and ran cloud environments on StackIT and Azure for a German administration.',
+    helps: 'Encrypted, highly available multi-datacenter databases that meet GDPR.',
+    benefit: 'Highly available platforms across AWS, Azure and StackIT, with GDPR-compliant data.',
+    tools: ['Kubernetes', 'Istio', 'AWS EKS', 'Azure', 'StackIT'],
+  },
+  {
+    id: 'observe', label: 'Observe', demo: 'metric spikes → alert fires → on-call',
+    achieved: 'Ran monitoring and logging on Prometheus, Grafana and ELK, plus on-call and incident response for the Deutsche Bahn billing system.',
+    helps: 'Alerts and dashboards show platform state, and on-call acts on them.',
+    benefit: 'Components held to their SLAs, with AWS cost and scalability managed across several accounts.',
+    tools: ['Prometheus', 'Grafana', 'ELK', 'Promtail'],
+  },
 ]
 
 export interface Job { company: string; role: string; place: string; period: string; points: string[]; tech: string[] }
@@ -25,7 +63,7 @@ export const jobs: Job[] = [
     company: 'Capgemini SE', role: 'Senior Platform Engineer', place: 'Düsseldorf, DE', period: '07.2025 – now',
     points: [
       'Hybrid backend/platform engineer on projects for a German administration.',
-      'Run cloud environments (StackIT, Azure Foundry); architectural decision-maker for the LLM system.',
+      'Run the cloud environments (StackIT, Azure Foundry) and make the architecture decisions for the LLM system.',
       'Build Python/FastAPI APIs between services and the LLM.',
     ],
     tech: ['Kubernetes', 'Terraform', 'Trivy', 'KMS', 'GitOps', 'Istio', 'Azure Foundry'],
@@ -58,7 +96,7 @@ export interface Project { name: string; period: string; points: string[]; tech:
 export const projects: Project[] = [
   {
     name: 'LLM-Infrastructure Delivery', period: '02.2025 – now',
-    points: ['Platform lead for infrastructure and application integration.', 'GitOps, Kubernetes, Terraform automation on StackIT and Azure Foundry.'],
+    points: ['Platform lead for infrastructure and application integration.', 'Automated with GitOps, Kubernetes and Terraform on StackIT and Azure Foundry.'],
     tech: ['Terraform', 'ArgoCD', 'Helm', 'GitHub Actions', 'Prometheus', 'Trivy', 'Renovate', 'SonarQube'],
   },
   {
@@ -68,18 +106,26 @@ export const projects: Project[] = [
   },
   {
     name: 'Deutsche Bahn Billing System', period: '05.2024 – 06.2025',
-    points: ['Multi-account AWS cost and scalability management; on-call and incident response.', 'CloudFormation components held to SLAs.'],
+    points: ['Managed cost and scalability across several AWS accounts; on-call and incident response.', 'CloudFormation components held to SLAs.'],
     tech: ['AWS', 'CloudFormation', 'CloudWatch', 'Grafana', 'ITSM'],
   },
   {
     name: 'HMP System', period: '08.2023 – 05.2024',
-    points: ['Owned architecture: Terraform, EKS, Helm, fully automated CI/CD.', 'Encrypted, highly available multi-datacenter databases for GDPR.'],
+    points: ['Owned the architecture: Terraform, EKS, Helm and a fully automated CI/CD pipeline.', 'Encrypted, highly available multi-datacenter databases for GDPR.'],
     tech: ['Kubernetes', 'Istio', 'Helm', 'Ansible', 'AWS EKS'],
   },
   {
     name: 'Smart Manufacturing Execution System', period: '01.2025 – 10.2025',
     points: ['Full-stack IoT platform across AWS, Alibaba Cloud and on-prem.', 'MQTT messaging and Python data processing.'],
     tech: ['Next.js', 'NestJS', 'Vue', 'Python', 'Raspberry Pi'],
+  },
+  {
+    name: 'Sonepar E-commerce Mobile App', period: '2021 – 2023', // period: inferred from the Materna tenure, confirm
+    points: [
+      'Led the POC phase: validated feasibility and set the roadmap with stakeholders.',
+      'Owned DevOps: CI/CD on Docker, GitLab and Jenkins, plus SonarQube and Dependency-Track for code quality and vulnerability monitoring. Releases became repeatable, with fewer build failures.',
+    ],
+    tech: ['React Native', 'TypeScript', 'Jenkins', 'AWS', 'Android', 'SonarQube', 'Dependency-Track'],
   },
 ]
 
@@ -98,18 +144,18 @@ export const languages = ['English', 'German', 'Vietnamese', 'French (beginner)'
 
 // DRAFT: written from the tooling configured on the author's machine; review every claim before publishing.
 export const ai = {
-  lead: 'Claude Code and Antigravity are part of how I plan, build and verify software every day. Agents write; written rules, test gates and independent review keep the result something I can stand behind.',
+  lead: 'I plan, build and verify software with Claude Code and Antigravity every day. The part I own is the harness around the model: written rules, test gates and independent review, so I can stand behind the result.',
   stack: [
-    { tool: 'Claude Code', how: 'Daily driver for agentic coding, refactors and reviews. Project rules, custom skills and sub-agents encode how I want work done.' },
-    { tool: 'Antigravity', how: 'Agent-first IDE run alongside Claude Code on the same project rules; used for scoping interviews and planning before code is written.' },
-    { tool: 'Agent Factory', how: 'Multi-agent build loop of architect, builder, verifier and tester. Work is gated by written acceptance criteria and live-runtime tests, not by the builder grading itself.' },
-    { tool: 'Local models', how: 'Ollama coding agents (Gemma, Qwen) and a ComfyUI media stack on a local GPU, wrapped as sandboxed sub-agents.' },
-    { tool: 'MCP tooling', how: 'Blender, DaVinci Resolve and 21st.dev wired into the agent loop for 3D, video and UI work.' },
+    { tool: 'Claude Code', how: 'Daily driver for agentic coding, refactors and reviews. Project rules, custom skills and sub-agents form the harness that encodes how I want work done.' },
+    { tool: 'Antigravity', how: 'Agent-first IDE that runs under the same project rules as Claude Code. I use it for scoping interviews and planning before any code is written.' },
+    { tool: 'Agent Factory', how: 'Multi-agent harness of architect, builder, verifier and tester. Acceptance criteria are written first and checked by live-runtime tests, so the builder never grades its own work.' },
+    { tool: 'Local models', how: 'Ollama coding agents (Gemma, Qwen) and a ComfyUI media stack on a local GPU, run in a sandbox with scoped file and command tools.' },
+    { tool: 'MCP tooling', how: 'Blender, DaVinci Resolve and 21st.dev connected to the agent harness for 3D, video and UI work.' },
     { tool: 'LLMs in production', how: 'Architectural decision-maker for an LLM platform on Azure Foundry and StackIT: FastAPI service layer, Kubernetes, GitOps. M.Sc. thesis on LLM and RAG systems.' },
   ],
   skills: [
-    'Claude Code skills', 'Sub-agent design', 'Prompt and context engineering', 'Knowledge-graph context (graphify)', 'Agent evals and QA gates',
+    'Agent harness engineering', 'Claude Code skills', 'Sub-agent design', 'Prompt and context engineering', 'Knowledge-graph context (graphify)', 'Agent evals and QA gates',
     'impeccable', 'frontend-design', 'browser-qa', 'webapp-testing', 'ponytail', 'hyperframes', 'ffmpeg', 'blender-mcp', 'hf-cli',
   ],
-  proof: 'This portfolio was built with Claude Code and ships with a typecheck, Playwright smoke tests, bundle-size budgets and a dependency audit.',
+  proof: 'This portfolio was built with Claude Code and ships with a typecheck, a Playwright test harness, bundle-size budgets and a dependency audit.',
 }

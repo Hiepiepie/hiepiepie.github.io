@@ -110,6 +110,16 @@ export const projects: Entry[] = [
     tech: 'NextJS, NestJS, VueJS, Python, Raspberry Pi IoT, TypeScript',
   },
   {
+    title: 'Sonepar Cross-platform E-commerce Mobile Application (Materna SE)', period: '2021 – 2023', // period: inferred from the Materna tenure, confirm
+    bullets: [
+      { text: 'Led the POC phase, validating technical feasibility and defining the project roadmap with stakeholders.' },
+      { text: 'Took ownership of DevOps and project configuration, implementing CI/CD pipelines with Docker, GitLab, and Jenkins; reduced deployment time and enabled repeatable releases.' },
+      { text: 'Integrated SonarQube and Dependency-Track to improve code quality and vulnerability monitoring; increased transparency in security and technical debt.' },
+      { text: 'Optimized build and delivery pipelines, stabilizing releases and reducing build failures across environments.' },
+    ],
+    tech: 'React Native, Jenkins, TypeScript, AWS, Android',
+  },
+  {
     title: 'MIT Showcase (Materna SE)', period: '2021 – 2022',
     bullets: [
       { text: 'Enhanced team performance by introducing best practices for coding, testing, AWS and Azure service usage.' },

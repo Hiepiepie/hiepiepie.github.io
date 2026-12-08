@@ -123,7 +123,7 @@ void main() {
   p += normalize(position) * 0.05 * sin(uTime * 2. + position.x * 5. + position.y * 3.) * e;
   vec4 mv = modelViewMatrix * vec4(p, 1.);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = (2.6 + 2.2 * (1. - e)) * 18. / -mv.z;
+  gl_PointSize = (3.4 + 2.4 * (1. - e)) * 18. / -mv.z;
   vK = e;
 }`
 
@@ -241,7 +241,7 @@ const factory: SceneFactory = (quality) => {
       const asm = (sm(0.15, 1, f.enter) * 0.5 + sm(0, 0.3, pS) * 0.5) * (1 - f.leave)
       spinV *= Math.exp(-f.dt * 2.2)
       spin += spinV * f.dt
-      shield.scale.setScalar((0.45 + 0.55 * s) * (1 + 0.3 * f.leave))
+      shield.scale.setScalar((0.7 + 0.3 * s) * (1 + 0.3 * f.leave))
       shield.rotation.y = pS * 2 + (live ? t * 0.1 : 0) + spin + f.pointer.x * 0.5
       shield.rotation.x = 0.3 * pS - f.pointer.y * 0.35
       group.rotation.set(0.12 * pS, 0.25 * pS, -0.1 * pS)
@@ -304,7 +304,8 @@ const factory: SceneFactory = (quality) => {
       const u = mat.uniforms
       u.uTime.value = live ? t : 4
       u.uShield.value = s
-      u.uDensity.value = 0.2 + 0.8 * sm(0.1, 0.85, pS)
+      // The field is already busy on arrival (no empty valley after Observe), then keeps thickening with scroll.
+      u.uDensity.value = Math.max(0.2 + 0.8 * sm(0.1, 0.85, pS), 0.6 * sm(0.1, 0.8, f.enter))
       u.uVel.value = f.velocity
       u.uClear.value = clear
       u.uVis.value = vis
@@ -317,7 +318,7 @@ const factory: SceneFactory = (quality) => {
 
       col.copy(cyan).lerp(green, clear)
       wireMat.color.copy(col)
-      wireMat.opacity = (0.08 + 0.5 * s + 0.4 * pulse + 0.3 * hitE) * vis
+      wireMat.opacity = (0.08 + 0.14 * asm + 0.5 * s + 0.4 * pulse + 0.3 * hitE) * vis
       fillMat.uniforms.uColor.value.copy(col)
       fillMat.uniforms.uGlow.value = (0.15 + 0.9 * s + 1.2 * pulse + 0.25 * hitE) * vis
       fillMat.uniforms.uTime.value = live ? t : 0
@@ -325,7 +326,7 @@ const factory: SceneFactory = (quality) => {
       dustMat.uniforms.uAssemble.value = asm
       dustMat.uniforms.uTime.value = live ? t : 0
       dustMat.uniforms.uColor.value.copy(col)
-      dustMat.uniforms.uOpacity.value = (0.5 + 0.5 * (1 - s)) * vis
+      dustMat.uniforms.uOpacity.value = (0.8 + 0.2 * (1 - s)) * vis
     },
     dispose() {
       geo.dispose(); mat.dispose(); shieldGeo.dispose(); wireGeo.dispose(); wireMat.dispose(); fillMat.dispose()

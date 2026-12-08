@@ -41,7 +41,7 @@ test('reduced motion keeps #pipeline compact', async ({ page }) => {
   await page.goto('/');
   const vh = page.viewportSize()!.height;
   const h = await page.locator('#pipeline').evaluate((el) => el.getBoundingClientRect().height);
-  expect(h).toBeLessThanOrEqual(vh * 2);
+  expect(h).toBeLessThanOrEqual(vh * 3); // static list carries achieved/helps/benefit per stage; still far below the 600vh pin
 });
 
 test('WebGL unavailable: all stages shown, html.no-gl', async ({ page }) => {

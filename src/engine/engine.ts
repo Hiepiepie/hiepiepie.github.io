@@ -1,6 +1,8 @@
 import { WebGLRenderer, PerspectiveCamera, Scene as ThreeScene } from 'three'
 import type { Pointer, Scene, SceneFactory } from '../types'
 import { sectionOnScreen, sectionProgress } from './section'
+import { createInk } from './ink'
+import type { Ink } from './ink'
 
 type Q = 0 | 1 | 2
 const DPR_CAP = [1, 1.5, 2]
@@ -22,6 +24,8 @@ export async function start(onFirstFrame: () => void): Promise<void> {
   // Scenes are drawn in separate passes (own camera each), so the canvas is cleared by hand once per frame.
   renderer.autoClear = false
   const camera = new PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100)
+  // Fluid ink behind the scenes: top tier only, and dropped again if the GPU struggles.
+  let ink: Ink | null = quality === 2 ? createInk(renderer) : null
   const three = new ThreeScene()
 
   // Cursor: raw target in NDC, smoothed copy handed to scenes. A press snaps the smoothed copy so bursts land under the cursor.
@@ -75,6 +79,7 @@ export async function start(onFirstFrame: () => void): Promise<void> {
   let avg = 16
   let slow = 0
   let vel = 0
+  let sv = 0 // signed, smoothed scroll speed (+ = scrolling down)
   let lastY = scrollY
   let drawn = false
   let first = true
@@ -88,6 +93,7 @@ export async function start(onFirstFrame: () => void): Promise<void> {
 
     const y = scrollY
     vel += (clamp01(Math.abs(y - lastY) / 80) - vel) * 0.15
+    sv += (Math.max(-1, Math.min(1, (y - lastY) / 80)) - sv) * 0.15
     lastY = y
 
     ptr.x = reduced ? 0 : damp(ptr.x, tx, dt, 9)
@@ -105,6 +111,7 @@ export async function start(onFirstFrame: () => void): Promise<void> {
     // Render when something is visible; once more after the last one hides, to clear the canvas.
     if (any || drawn) {
       renderer.clear()
+      if (ink && any && !reduced) ink.render(dt, now / 1000, ptr.x, ptr.y, ptr.active, sv, camera.aspect)
       const vh = innerHeight
       for (const { s, el } of live) {
         // How far this section has scrolled in / out, smoothed so wheel ticks never read as steps.
@@ -116,6 +123,7 @@ export async function start(onFirstFrame: () => void): Promise<void> {
         e.enter = reduced ? enterT : damp(e.enter, enterT, dt, 8)
         e.leave = reduced ? leaveT : damp(e.leave, leaveT, dt, 8)
 
+        if (camera.fov !== 50) { camera.fov = 50; camera.updateProjectionMatrix() } // a scene may breathe the FOV; never leak it
         camera.position.set(0, 0, 6)
         camera.lookAt(0, 0, 0)
         s.group.visible = true
@@ -142,6 +150,7 @@ export async function start(onFirstFrame: () => void): Promise<void> {
       slow = avg > 24 ? slow + ms : 0
       if (slow > 2000 && quality > 0) {
         quality = (quality - 1) as Q
+        if (ink) { ink.dispose(); ink = null }
         slow = 0
         avg = 16
         resize()

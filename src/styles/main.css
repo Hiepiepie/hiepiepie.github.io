@@ -3,10 +3,11 @@
   --line: #1f2c37; --panel: rgba(5, 8, 10, 0.88); --hi: #e6edf3;
   --mono: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1); /* exponential ease-out: confident arrivals */
+  --bar: 2.75rem; /* fixed top bar height; pinned scenes and anchors clear it */
   color-scheme: dark;
 }
 ::selection { background: rgba(57, 255, 136, 0.28); color: var(--hi); }
-html { scrollbar-color: #2c3b48 var(--bg); scrollbar-width: thin; }
+html { scrollbar-color: #2c3b48 var(--bg); scrollbar-width: thin; scroll-padding-top: calc(var(--bar) + 0.75rem); }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body { margin: 0; color: var(--fg); font: clamp(14px, 0.82rem + 0.3vw, 16px) / 1.6 var(--mono); overflow-x: clip; overflow-wrap: anywhere; }
@@ -19,7 +20,24 @@ a { color: var(--cyan); text-underline-offset: 3px; }
 .skip { position: absolute; left: 0.5rem; top: -4rem; z-index: 10; background: var(--green); color: #000; padding: 0.7rem 1rem; font-weight: 700; }
 .skip:focus { top: 0.5rem; }
 
-main { width: min(100%, 62rem); margin: 0 auto; padding: 0 clamp(0.75rem, 4vw, 2rem); }
+main { width: min(100%, 62rem); margin: 0 auto; padding: var(--bar) clamp(0.75rem, 4vw, 2rem) 0; }
+
+/* top bar: section index left, CV + email right; fixed, so contact is never more than a tap away */
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; height: var(--bar); background: var(--panel); border-bottom: 1px solid var(--line); }
+.bar-in { height: 100%; width: min(100%, 62rem); margin: 0 auto; padding: 0 clamp(0.75rem, 4vw, 2rem); display: flex; align-items: stretch; justify-content: space-between; gap: 0.5rem; }
+.bar-nav, .bar-act { display: flex; align-items: stretch; list-style: none; margin: 0; padding: 0; }
+.bar a { display: flex; align-items: center; white-space: nowrap; padding: 0 0.7rem; font-size: 0.82rem; color: var(--dim); text-decoration: none; transition: color 0.15s; }
+.bar a:hover, .bar a[aria-current] { color: var(--hi); }
+.bar a[aria-current] { box-shadow: inset 0 -2px 0 var(--green); }
+.bar a:focus-visible { outline-offset: -3px; }
+.bar-nav li { display: flex; }
+.bar-nav li:first-child a { padding-left: 0; }
+.bar-act { gap: 0.4rem; align-items: center; }
+.bar-act a { min-height: 2.5rem; padding: 0 0.8rem; border: 1px solid #2c3b48; color: var(--fg); }
+.bar-act a:hover { border-color: var(--cyan); color: var(--cyan); }
+.bar-act .bar-cv { background: var(--green); border-color: var(--green); color: #02140a; font-weight: 700; }
+.bar-act .bar-cv:hover { background: #7dffb4; color: #02140a; }
+@media (max-width: 40rem) { .bar-nav .bar-contact { display: none; } .bar a { padding: 0 0.5rem; } .bar-act a { padding: 0 0.6rem; } }
 main > section, main > header { margin-block: clamp(1rem, 4vw, 2rem); }
 .panel { background: var(--panel); border: 1px solid var(--line); padding: clamp(1rem, 4vw, 2rem); }
 footer.panel { width: min(calc(100% - 2 * clamp(0.75rem, 4vw, 2rem)), 58rem); margin: 2rem auto; }
@@ -55,7 +73,7 @@ p { margin: 0.4rem 0; }
 /* tall scene sections: static (no-gl / reduced motion) by default */
 .scene .stage { background: var(--panel); border: 1px solid var(--line); padding: clamp(1rem, 4vw, 2rem); }
 .stage-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-.stage-list li { border-left: 2px solid var(--green); padding-left: 0.8rem; }
+.stage-list > li { border-left: 2px solid var(--green); padding-left: 0.8rem; }
 .stage-list b { color: var(--green); }
 .ov { display: none; }
 .ev { display: grid; gap: 0.7rem; margin-top: 1rem; }
@@ -63,11 +81,12 @@ p { margin: 0.4rem 0; }
 .ev li:nth-child(1) { --t: 0.1; } .ev li:nth-child(2) { --t: 0.3; } .ev li:nth-child(3) { --t: 0.5; } .ev li:nth-child(4) { --t: 0.7; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.no-gl) #pipeline { height: 600vh; }
-  html:not(.no-gl) #shield { height: 300vh; }
+  /* ~55vh of scroll per stage (6 stages) and ~100vh of dwell on the shield: enough to read, short enough to skim past. */
+  html:not(.no-gl) #pipeline { height: 330vh; }
+  html:not(.no-gl) #shield { height: 200vh; }
   html:not(.no-gl) .scene .stage {
     position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
-    background: none; border: 0; padding: clamp(0.5rem, 2.5vh, 1.5rem) 0;
+    background: none; border: 0; padding: calc(var(--bar) + clamp(0.5rem, 2.5vh, 1.5rem)) 0 clamp(0.5rem, 2.5vh, 1.5rem);
   }
   html:not(.no-gl) .scene .hd { margin-bottom: auto; align-self: flex-start; background: var(--panel); border: 1px solid var(--line); padding: 0.4rem 0.8rem; }
   html:not(.no-gl) .stage-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -76,12 +95,24 @@ p { margin: 0.4rem 0; }
   }
   html:not(.no-gl) .shield-card { max-width: 40rem; }
   /* [PASS] lines arrive in time, not in scroll steps: dom.ts flips .on, the easing is ours. */
+  /* Lines grow the card as they arrive (no blank reserved space), anchored to the bottom of the stage. */
+  html.js:not(.no-gl) .ev { gap: 0; }
   html.js:not(.no-gl) .ev li {
-    opacity: 0; transform: translateX(-0.75rem); clip-path: inset(0 100% 0 0);
-    transition: opacity 0.45s var(--ease), transform 0.6s var(--ease), clip-path 0.7s var(--ease);
+    max-height: 0; margin-top: 0; overflow: hidden; opacity: 0; transform: translateX(-0.75rem); clip-path: inset(0 100% 0 0);
+    transition: max-height 0.7s var(--ease), margin-top 0.7s var(--ease), opacity 0.45s var(--ease) 0.1s,
+      transform 0.6s var(--ease) 0.1s, clip-path 0.7s var(--ease) 0.1s;
   }
-  html.js:not(.no-gl) .ev li.on { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
-  html.js:not(.no-gl) .ev li.on .ok { animation: pass 0.9s var(--ease); }
+  html.js:not(.no-gl) .ev li.on { max-height: 10rem; margin-top: 0.7rem; opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+  html.js:not(.no-gl) .ev li.on .ok { animation: pass 0.9s var(--ease) 0.1s; }
+
+  /* Observe -> shield hand-off: the outgoing card dissolves upward, the incoming one rises in, both eased in time. */
+  html.js:not(.no-gl) .ov { transition: opacity 0.4s var(--ease), transform 0.6s var(--ease), filter 0.6s var(--ease); }
+  html.js:not(.no-gl) .ov.out { opacity: 0; transform: translateY(-1.25rem); filter: blur(6px); pointer-events: none; }
+  html.js:not(.no-gl) .shield-card {
+    opacity: 0; transform: translateY(1.5rem); filter: blur(8px);
+    transition: opacity 0.7s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease);
+  }
+  html.js:not(.no-gl) .shield-card.in { opacity: 1; transform: none; filter: none; }
 }
 @keyframes pass {
   0% { color: #fff; text-shadow: 0 0 12px var(--green); }
@@ -91,6 +122,14 @@ p { margin: 0.4rem 0; }
 .seg i { flex: 1; height: 3px; background: var(--line); }
 .seg i.on { background: var(--green); }
 .ov-t { font-size: clamp(1rem, 4.6vw, 1.6rem); font-weight: 700; color: var(--green); margin: 0.7rem 0 0; }
+.ov-d { margin: 0.2rem 0 0; font-size: 0.85em; display: flex; gap: 1ch; }
+.ov-d::before { content: '$'; color: var(--green); }
+.ov-d span { flex: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  /* the caption types itself in when the stage changes (dom.ts swaps the span, which restarts this) */
+  .ov-d span { animation: type 0.7s steps(28) both; }
+}
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .shield-card h2 { font-size: clamp(1.15rem, 5vw, 1.9rem); margin: 0; }
 
 /* AI workflow: the one loud block under the hero (full border + faint tint, no side bar) */
@@ -140,8 +179,10 @@ p { margin: 0.4rem 0; }
   html.gl-ready #shield .stage { cursor: crosshair; }
   html.gl-ready #shield .shield-card { cursor: default; }
   html.gl-ready .hint {
-    display: block; position: absolute; right: 0; top: clamp(0.75rem, 3vh, 1.5rem); margin: 0; font-size: 0.75rem; letter-spacing: 0.04em; color: var(--dim);
+    display: block; position: absolute; right: 0; top: calc(var(--bar) + clamp(0.75rem, 3vh, 1.5rem)); margin: 0; font-size: 0.75rem; letter-spacing: 0.04em; color: var(--dim);
+    opacity: 0; transition: opacity 0.6s var(--ease) 0.3s;
   }
+  html.gl-ready .stage.pinned .hint { opacity: 1; }
 }
 
 /* experience timeline */
@@ -196,3 +237,71 @@ p { margin: 0.4rem 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---- PROTOTYPE (21st-ui-explore): overlay directions, switch with ?ov=a|b|c ---- */
+.ov-steps, .ov-rail, .ov-log { display: none; list-style: none; margin: 0; padding: 0; }
+.ov-steps button, .ov-rail button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; min-height: 44px; color: var(--dim); }
+.ov-steps button:focus-visible, .ov-rail button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.ov-steps i, .ov-rail i { font-style: normal; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1px solid var(--line); border-radius: 50%; font-size: 0.75rem; flex: none; background: var(--bg); transition: border-color 0.3s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+.ov-steps .done i, .ov-rail .done i { border-color: var(--green); color: var(--green); }
+.ov-steps .on i, .ov-rail .on i { background: var(--green); border-color: var(--green); color: #02140a; font-weight: 700; box-shadow: 0 0 14px rgba(57, 255, 136, 0.55); }
+.ov-steps .on, .ov-rail .on { color: var(--green); font-weight: 700; }
+.ov-steps button:hover, .ov-rail button:hover { color: var(--hi); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-gl)[data-ov] .seg { display: none; }
+  /* A: labelled stepper, click to jump */
+  html:not(.no-gl)[data-ov='a'] .ov-steps { display: flex; justify-content: space-between; position: relative; }
+  html:not(.no-gl)[data-ov='a'] .ov-steps::before { content: ''; position: absolute; left: 0.8rem; right: 0.8rem; top: 50%; height: 1px; background: var(--line); }
+  html:not(.no-gl)[data-ov='a'] .ov-steps li { position: relative; }
+  html:not(.no-gl)[data-ov='a'] .ov-t { display: none; }
+  html:not(.no-gl)[data-ov='a'] .ov-d { font-size: 0.9rem; margin-top: 0.6rem; }
+  @media (max-width: 52rem) { html:not(.no-gl)[data-ov='a'] .ov-steps li:not(.on) span { display: none; } html:not(.no-gl)[data-ov='a'] .ov-steps li.on span { white-space: nowrap; } }
+  /* B: the card is a CI log; lines arrive in time with the demo */
+  html:not(.no-gl)[data-ov='b'] .ov-d { display: none; }
+  html:not(.no-gl)[data-ov='b'] .ov-t { margin-top: 0; font-size: clamp(0.95rem, 4vw, 1.2rem); }
+  html:not(.no-gl)[data-ov='b'] .ov-log { display: grid; gap: 0.15rem; margin-top: 0.6rem; font-size: 0.9em; }
+  html:not(.no-gl)[data-ov='b'] .ov-log li { padding-left: 1.6ch; position: relative; opacity: 0; animation: logIn 0.5s var(--ease) calc(0.3s + var(--i) * 0.55s) both; }
+  html:not(.no-gl)[data-ov='b'] .ov-log li::before { position: absolute; left: 0; font-weight: 700; }
+  html:not(.no-gl)[data-ov='b'] .ov-log .run { color: var(--fg); } .ov-log .run::before { content: '$'; color: var(--green); }
+  html:not(.no-gl)[data-ov='b'] .ov-log .ok { color: var(--fg); } .ov-log .ok::before { content: '✔'; color: var(--green); }
+  html:not(.no-gl)[data-ov='b'] .ov-log .bad { color: var(--fg); } .ov-log .bad::before { content: '✖'; color: var(--red); }
+  /* C: persistent side rail; the card shrinks to caption + tools so the 3D demo owns the stage */
+  html:not(.no-gl)[data-ov='c'] .ov-rail { display: grid; position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 1; gap: 0.1rem; transition: opacity 0.4s var(--ease); }
+  html:not(.no-gl)[data-ov='c'] .ov-rail.out { opacity: 0; pointer-events: none; }
+  html:not(.no-gl)[data-ov='c'] .ov-rail li { position: relative; }
+  html:not(.no-gl)[data-ov='c'] .ov-rail li:not(:last-child)::after { content: ''; position: absolute; left: 0.8rem; top: calc(50% + 0.8rem); height: 1.8rem; width: 1px; background: var(--line); }
+  html:not(.no-gl)[data-ov='c'] .ov-rail .done:not(:last-child)::after { background: var(--green); }
+  html:not(.no-gl)[data-ov='c'] .ov-rail span { background: var(--panel); padding: 0 0.4rem; }
+  html:not(.no-gl)[data-ov='c'] .ov { max-width: 26rem; margin-left: auto; padding: 0.8rem 1rem; }
+  html:not(.no-gl)[data-ov='c'] .ov-t { display: none; }
+  html:not(.no-gl)[data-ov='c'] .ov-d { margin: 0; }
+  @media (max-width: 52rem) { html:not(.no-gl)[data-ov='c'] .ov-rail span { display: none; } html:not(.no-gl)[data-ov='c'] .ov { max-width: none; } }
+}
+@keyframes logIn { from { opacity: 0; transform: translateX(-0.5rem); } to { opacity: 1; transform: none; } }
+
+/* stage details: what was achieved, how it helps the organisation, the benefit reached */
+.ov-o { margin: 0.6rem 0 0; display: grid; gap: 0.5rem; }
+.ov-o div { display: grid; gap: 0.1rem; }
+.ov-o dt { color: var(--green); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.ov-o dd { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--fg); text-wrap: pretty; }
+@media (prefers-reduced-motion: no-preference) {
+  .ov-o div { animation: rowIn 0.6s var(--ease) calc(0.25s + var(--i) * 0.18s) both; }
+  /* wide screens: the card becomes two columns, so the details do not make it taller */
+  @media (min-width: 52rem) {
+    html:not(.no-gl) .ov { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 2rem; align-items: start; }
+    html:not(.no-gl) .ov .seg { grid-column: 1 / -1; margin-bottom: 0.2rem; }
+    html:not(.no-gl) .ov .ov-t, html:not(.no-gl) .ov .ov-d, html:not(.no-gl) .ov .chips, html:not(.no-gl) .ov .ov-steps, html:not(.no-gl) .ov .ov-log { grid-column: 1; }
+    html:not(.no-gl) .ov .ov-o { grid-column: 2; grid-row: 2 / span 4; margin-top: 0.7rem; }
+    .ov-o div { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0 0.9rem; }
+    .ov-o dt { padding-top: 0.2rem; }
+  }
+  /* phones: keep the card short, so show the organisation-level lines; the full text stays in the stage list */
+  @media (max-width: 51.99rem) { html:not(.no-gl) .ov-o .achieved { display: none; } }
+}
+@keyframes rowIn { from { opacity: 0; transform: translateY(0.4rem); } to { opacity: 1; transform: none; } }
+html.no-gl .ov-o, html:not(.js) .ov-o { display: none; }
+@media (max-height: 640px) and (min-width: 52rem) {
+  .ov-o { gap: 0.3rem; margin-top: 0.4rem; }
+  .ov-o dd { font-size: 0.76rem; line-height: 1.35; }
+}
+@media (min-width: 52rem) { .stage-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; } }
