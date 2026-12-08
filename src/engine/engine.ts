@@ -1,10 +1,12 @@
 import { WebGLRenderer, PerspectiveCamera, Scene as ThreeScene } from 'three'
-import type { Scene, SceneFactory } from '../types'
+import type { Pointer, Scene, SceneFactory } from '../types'
 import { sectionOnScreen, sectionProgress } from './section'
 
 type Q = 0 | 1 | 2
 const DPR_CAP = [1, 1.5, 2]
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x))
+/** Frame-rate independent exponential smoothing. */
+const damp = (cur: number, target: number, dt: number, rate: number) => cur + (target - cur) * (1 - Math.exp(-dt * rate))
 
 export async function start(onFirstFrame: () => void): Promise<void> {
   const canvas = document.getElementById('gl') as HTMLCanvasElement
@@ -17,8 +19,27 @@ export async function start(onFirstFrame: () => void): Promise<void> {
     alpha: true,
     powerPreference: 'high-performance',
   })
+  // Scenes are drawn in separate passes (own camera each), so the canvas is cleared by hand once per frame.
+  renderer.autoClear = false
   const camera = new PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100)
   const three = new ThreeScene()
+
+  // Cursor: raw target in NDC, smoothed copy handed to scenes. A press snaps the smoothed copy so bursts land under the cursor.
+  const ptr: Pointer = { x: 0, y: 0, active: false, clicks: 0 }
+  let tx = 0
+  let ty = 0
+  const track = (e: PointerEvent) => {
+    tx = (e.clientX / innerWidth) * 2 - 1
+    ty = 1 - (e.clientY / innerHeight) * 2
+  }
+  addEventListener('pointermove', (e) => { track(e); ptr.active = e.pointerType !== 'touch' }, { passive: true })
+  addEventListener('pointerdown', (e) => {
+    track(e)
+    ptr.x = tx
+    ptr.y = ty
+    if (!(e.target as Element | null)?.closest?.('a, button, input, textarea, select, summary')) ptr.clicks++
+  }, { passive: true })
+  document.documentElement.addEventListener('pointerleave', () => (ptr.active = false))
 
   const resize = () => {
     renderer.setPixelRatio(Math.min(devicePixelRatio, DPR_CAP[quality]))
@@ -44,6 +65,10 @@ export async function start(onFirstFrame: () => void): Promise<void> {
     }
   }
   await Promise.all([load(() => import('../scenes/pipeline')), load(() => import('../scenes/shield'))])
+  // Draw in page order: import resolution order is arbitrary, and later passes composite on top.
+  const top = (s: Scene) => document.getElementById(s.id)?.getBoundingClientRect().top ?? 0
+  scenes.sort((a, b) => top(a) - top(b))
+  const edge = new Map<Scene, { enter: number; leave: number }>()
 
   let raf = 0
   let last = 0
@@ -65,21 +90,43 @@ export async function start(onFirstFrame: () => void): Promise<void> {
     vel += (clamp01(Math.abs(y - lastY) / 80) - vel) * 0.15
     lastY = y
 
-    let any = false
+    ptr.x = reduced ? 0 : damp(ptr.x, tx, dt, 9)
+    ptr.y = reduced ? 0 : damp(ptr.y, ty, dt, 9)
+
+    const live: { s: Scene; el: HTMLElement }[] = []
     for (const s of scenes) {
       const el = document.getElementById(s.id)
-      const visible = !!el && sectionOnScreen(el)
-      s.group.visible = visible
-      if (!visible) continue
-      any = true
-      camera.position.set(0, 0, 6)
-      camera.lookAt(0, 0, 0)
-      s.update({ progress: sectionProgress(el), velocity: vel, time: now / 1000, dt, quality, reduced, camera })
+      s.group.visible = false
+      if (el && sectionOnScreen(el)) live.push({ s, el })
+      else edge.delete(s) // snap to the true state on the next appearance (e.g. after an anchor jump)
     }
+    const any = live.length > 0
 
     // Render when something is visible; once more after the last one hides, to clear the canvas.
     if (any || drawn) {
-      renderer.render(three, camera)
+      renderer.clear()
+      const vh = innerHeight
+      for (const { s, el } of live) {
+        // How far this section has scrolled in / out, smoothed so wheel ticks never read as steps.
+        const r = el.getBoundingClientRect()
+        const enterT = clamp01((vh - r.top) / vh)
+        const leaveT = clamp01((vh - r.bottom) / vh)
+        let e = edge.get(s)
+        if (!e) edge.set(s, (e = { enter: enterT, leave: leaveT }))
+        e.enter = reduced ? enterT : damp(e.enter, enterT, dt, 8)
+        e.leave = reduced ? leaveT : damp(e.leave, leaveT, dt, 8)
+
+        camera.position.set(0, 0, 6)
+        camera.lookAt(0, 0, 0)
+        s.group.visible = true
+        s.update({
+          progress: sectionProgress(el), enter: e.enter, leave: e.leave, velocity: vel,
+          time: now / 1000, dt, quality, reduced, pointer: ptr, camera,
+        })
+        renderer.clearDepth()
+        renderer.render(three, camera)
+        s.group.visible = false
+      }
       drawn = any
     }
 

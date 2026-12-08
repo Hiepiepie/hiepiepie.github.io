@@ -1,6 +1,8 @@
 import { init } from './dom'
+import { initInteractions } from './interact'
 
 init()
+initInteractions()
 
 const root = document.documentElement
 

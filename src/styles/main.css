@@ -2,8 +2,11 @@
   --bg: #05080a; --fg: #c9d1d9; --dim: #7d8a99; --green: #39ff88; --cyan: #38bdf8; --amber: #fbbf24; --red: #ff4d4f;
   --line: #1f2c37; --panel: rgba(5, 8, 10, 0.88); --hi: #e6edf3;
   --mono: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1); /* exponential ease-out: confident arrivals */
   color-scheme: dark;
 }
+::selection { background: rgba(57, 255, 136, 0.28); color: var(--hi); }
+html { scrollbar-color: #2c3b48 var(--bg); scrollbar-width: thin; }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
 body { margin: 0; color: var(--fg); font: clamp(14px, 0.82rem + 0.3vw, 16px) / 1.6 var(--mono); overflow-x: clip; overflow-wrap: anywhere; }
@@ -72,13 +75,74 @@ p { margin: 0.4rem 0; }
     display: block; background: var(--panel); border: 1px solid var(--line); border-left: 2px solid var(--green); padding: clamp(0.9rem, 3.5vw, 1.5rem);
   }
   html:not(.no-gl) .shield-card { max-width: 40rem; }
-  html:not(.no-gl) .ev li { opacity: clamp(0, calc((var(--sp, 1) - var(--t)) * 10), 1); }
+  /* [PASS] lines arrive in time, not in scroll steps: dom.ts flips .on, the easing is ours. */
+  html.js:not(.no-gl) .ev li {
+    opacity: 0; transform: translateX(-0.75rem); clip-path: inset(0 100% 0 0);
+    transition: opacity 0.45s var(--ease), transform 0.6s var(--ease), clip-path 0.7s var(--ease);
+  }
+  html.js:not(.no-gl) .ev li.on { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+  html.js:not(.no-gl) .ev li.on .ok { animation: pass 0.9s var(--ease); }
+}
+@keyframes pass {
+  0% { color: #fff; text-shadow: 0 0 12px var(--green); }
+  100% { color: var(--green); text-shadow: 0 0 0 transparent; }
 }
 .seg { display: flex; gap: 4px; }
 .seg i { flex: 1; height: 3px; background: var(--line); }
 .seg i.on { background: var(--green); }
 .ov-t { font-size: clamp(1rem, 4.6vw, 1.6rem); font-weight: 700; color: var(--green); margin: 0.7rem 0 0; }
 .shield-card h2 { font-size: clamp(1.15rem, 5vw, 1.9rem); margin: 0; }
+
+/* AI workflow: the one loud block under the hero (full border + faint tint, no side bar) */
+.ai { border-color: rgba(57, 255, 136, 0.45); background: linear-gradient(180deg, rgba(57, 255, 136, 0.05), transparent 40%), var(--panel); }
+.ai-lead { font-size: clamp(1.05rem, 0.9rem + 1vw, 1.45rem); line-height: 1.5; color: var(--hi); max-width: 46ch; margin: 0 0 1.5rem; text-wrap: pretty; }
+.ai-rows { margin: 0; border-top: 1px solid var(--line); }
+.ai-row { display: grid; gap: 0.15rem 1.5rem; padding: 0.85rem 0.6rem; border-bottom: 1px solid var(--line); }
+.ai-row dt { color: var(--green); font-weight: 700; }
+.ai-row dd { margin: 0; max-width: 68ch; }
+.ai-proof { margin: 1.25rem 0 0; }
+@media (min-width: 52rem) { .ai-row { grid-template-columns: 11rem 1fr; } }
+
+/* chip + timeline hover: colour/glow only, the element never moves */
+.chips li { transition: border-color 0.15s, background-color 0.15s, color 0.15s; }
+.chips li:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.1); color: var(--hi); }
+.job:hover::before { box-shadow: 0 0 18px rgba(57, 255, 136, 0.9); }
+.hint { display: none; }
+
+/* cursor play (fine pointer, motion allowed): light follows the cursor, the hovered element stays still */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .panel, .proj, .badges li, .btn, .ai-row { position: relative; isolation: isolate; }
+  .panel::before, .proj::before, .badges li::before, .ai-row::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.3s var(--ease);
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(57, 255, 136, 0.09), transparent 70%);
+  }
+  .panel:hover::before, .proj:hover::before, .badges li:hover::before, .ai-row:hover::before { opacity: 1; }
+  /* 1px rim that brightens only near the cursor */
+  .proj::after, .btn::after, .badges li::after {
+    content: ''; position: absolute; inset: 0; padding: 1px; pointer-events: none; opacity: 0; transition: opacity 0.3s var(--ease);
+    background: radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), var(--hl, var(--cyan)), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .proj:hover::after, .btn:hover::after, .badges li:hover::after { opacity: 1; }
+  .badges li { --hl: var(--amber); }
+  /* buttons: a glint sweeps across, carried by a child so the button itself holds still */
+  .btn { overflow: hidden; }
+  .btn::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-110%);
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+  }
+  .btn:hover::before { transform: translateX(110%); transition: transform 0.7s var(--ease); }
+  /* hovering a finding previews its fix */
+  html.js .proj:not(.patched):hover .st { color: var(--green); }
+  html.js .proj:not(.patched):hover .st .bad { display: none; }
+  html.js .proj:not(.patched):hover .st .ok { display: inline; }
+  /* the shield answers the cursor, so say so */
+  html.gl-ready #shield .stage { cursor: crosshair; }
+  html.gl-ready #shield .shield-card { cursor: default; }
+  html.gl-ready .hint {
+    display: block; position: absolute; right: 0; top: clamp(0.75rem, 3vh, 1.5rem); margin: 0; font-size: 0.75rem; letter-spacing: 0.04em; color: var(--dim);
+  }
+}
 
 /* experience timeline */
 .timeline { position: relative; }

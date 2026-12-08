@@ -95,3 +95,21 @@ export const education = [
 ]
 
 export const languages = ['English', 'German', 'Vietnamese', 'French (beginner)', 'Chinese (beginner)']
+
+// DRAFT: written from the tooling configured on the author's machine; review every claim before publishing.
+export const ai = {
+  lead: 'Claude Code and Antigravity are part of how I plan, build and verify software every day. Agents write; written rules, test gates and independent review keep the result something I can stand behind.',
+  stack: [
+    { tool: 'Claude Code', how: 'Daily driver for agentic coding, refactors and reviews. Project rules, custom skills and sub-agents encode how I want work done.' },
+    { tool: 'Antigravity', how: 'Agent-first IDE run alongside Claude Code on the same project rules; used for scoping interviews and planning before code is written.' },
+    { tool: 'Agent Factory', how: 'Multi-agent build loop of architect, builder, verifier and tester. Work is gated by written acceptance criteria and live-runtime tests, not by the builder grading itself.' },
+    { tool: 'Local models', how: 'Ollama coding agents (Gemma, Qwen) and a ComfyUI media stack on a local GPU, wrapped as sandboxed sub-agents.' },
+    { tool: 'MCP tooling', how: 'Blender, DaVinci Resolve and 21st.dev wired into the agent loop for 3D, video and UI work.' },
+    { tool: 'LLMs in production', how: 'Architectural decision-maker for an LLM platform on Azure Foundry and StackIT: FastAPI service layer, Kubernetes, GitOps. M.Sc. thesis on LLM and RAG systems.' },
+  ],
+  skills: [
+    'Claude Code skills', 'Sub-agent design', 'Prompt and context engineering', 'Knowledge-graph context (graphify)', 'Agent evals and QA gates',
+    'impeccable', 'frontend-design', 'browser-qa', 'webapp-testing', 'ponytail', 'hyperframes', 'ffmpeg', 'blender-mcp', 'hf-cli',
+  ],
+  proof: 'This portfolio was built with Claude Code and ships with a typecheck, Playwright smoke tests, bundle-size budgets and a dependency audit.',
+}

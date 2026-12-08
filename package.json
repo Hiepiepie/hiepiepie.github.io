@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "size": "size-limit",
+    "cv": "node scripts/build-cv.mjs",
     "test": "playwright test"
   },
   "dependencies": {

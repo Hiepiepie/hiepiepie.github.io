@@ -9,6 +9,10 @@ import { stages } from '../content'
 
 const GREEN = 0x39ff88, CYAN = 0x38bdf8, AMBER = 0xfbbf24, RED = 0xff4d4f
 const SCAN_AT = 2 / 5 // pipeline fraction of the Scan stage (index 2 of 6)
+const sm = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
+  return t * t * (3 - 2 * t)
+}
 
 const factory: SceneFactory = (quality) => {
   const group = new Group()
@@ -28,7 +32,7 @@ const factory: SceneFactory = (quality) => {
   }
   const line = (pts: Vector3[], color: number, loop = false) => {
     const g = new BufferGeometry().setFromPoints(pts)
-    const m = new LineBasicMaterial({ color })
+    const m = new LineBasicMaterial({ color, transparent: true }) // transparent so the whole scene can fade out on exit
     geos.push(g); mats.push(m)
     return loop ? new LineLoop(g, m) : new Line(g, m)
   }
@@ -109,6 +113,12 @@ const factory: SceneFactory = (quality) => {
   const dummy = new Object3D(), cA = new Color(AMBER), cG = new Color(GREEN), tmp = new Vector3()
   const off = Array.from({ length: count }, (_, i) => V(Math.sin(i * 12.99) * 0.13, Math.sin(i * 78.23) * 0.13, Math.sin(i * 37.7) * 0.13))
 
+  // Every material fades with the scene on exit: remember authored opacities (glow ones are re-authored per frame).
+  const base = mats.map((m) => m.opacity)
+  const glowAt = glowMats.map((m) => mats.indexOf(m))
+  const hv = stages.map(() => 0) // cursor-hover amount per node
+  const ndc = new Vector3(), tan = new Vector3()
+
   let p = 0, active = -1
   const look = new Vector3(), pos = new Vector3()
 
@@ -124,8 +134,20 @@ const factory: SceneFactory = (quality) => {
       rail.getPointAt(p, pos)
       pipe.getPointAt(Math.min(1, p + 0.07), look)
       if (!f.reduced) pos.y += Math.sin(t * 0.4) * 0.08
+      // Past Observe the camera keeps flying down the pipe instead of freezing while the overlay scrolls away.
+      if (f.leave > 0 && !f.reduced) {
+        const ahead = f.leave * f.leave * 12
+        rail.getTangentAt(1, tan)
+        pos.addScaledVector(tan, ahead)
+        look.addScaledVector(tan, ahead + 4)
+      }
       f.camera.position.copy(pos)
       f.camera.lookAt(look)
+      if (!f.reduced) { // cursor parallax
+        f.camera.translateX(f.pointer.x * 0.3)
+        f.camera.translateY(f.pointer.y * 0.18)
+      }
+      f.camera.updateMatrixWorld()
 
       // active stage
       const idx = Math.round(p * (N - 1))
@@ -134,12 +156,23 @@ const factory: SceneFactory = (quality) => {
       // nodes
       const k = f.reduced ? 1 : 1 - Math.exp(-f.dt * 6)
       nodes.forEach((n, i) => {
+        // Cursor near a node (in screen space) wakes it up: bigger, brighter, tilts toward you.
+        let near = 0
+        if (f.pointer.active && !f.reduced) {
+          ndc.copy(n.position).project(f.camera)
+          if (ndc.z < 1) near = 1 - sm(0.1, 0.22, Math.hypot((ndc.x - f.pointer.x) * f.camera.aspect, ndc.y - f.pointer.y))
+        }
+        hv[i] += (near - hv[i]) * k
         hl[i] += ((i === idx ? 1 : 0) - hl[i]) * k
-        n.scale.setScalar(1 + 0.4 * hl[i])
-        glowMats[i].opacity = 0.05 + 0.2 * hl[i]
+        n.scale.setScalar(1 + 0.4 * hl[i] + 0.3 * hv[i])
+        base[glowAt[i]] = 0.05 + 0.2 * hl[i] + 0.25 * hv[i]
         inners[i].rotation.y = i === 5 ? (f.reduced ? 0.3 : Math.sin(t * 0.8) * 0.35) : f.reduced ? 0.5 : t * 0.4
+        inners[i].rotation.x = hv[i] * 0.7
       })
       ticks.forEach((fn) => fn(t, f.reduced))
+
+      const fade = 1 - sm(0.05, 0.8, f.leave)
+      mats.forEach((m, i) => (m.opacity = base[i] * fade))
 
       // packets
       for (let i = 0; i < count; i++) {

@@ -1,4 +1,4 @@
-import { profile, stages, jobs, projects, certs, education, languages } from './content'
+import { profile, stages, jobs, projects, certs, education, languages, ai } from './content'
 import { sectionProgress } from './engine/section'
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
@@ -9,11 +9,12 @@ const h2 = (id: string, cmd: string) => `<h2 id="${id}" class="hd"><span class="
 
 const cv = import.meta.env.BASE_URL + profile.cv
 const tel = profile.phone.replace(/[^+\d]/g, '')
-const buttons = `<p class="btns">
-  <a class="btn primary" href="${esc(cv)}" download>Download CV (PDF)</a>
+const btns = (extra = '') => `<p class="btns">
+  <a class="btn primary" href="${esc(cv)}" download>Download CV (PDF)</a>${extra}
   <a class="btn" href="${esc(profile.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
   <a class="btn" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>
   <a class="btn" href="tel:${tel}">${esc(profile.phone)}</a></p>`
+const buttons = btns()
 
 const evidence = [
   'Trivy and SonarQube gate every build; Renovate keeps dependencies patched.',
@@ -28,8 +29,18 @@ const hero = `<header class="hero panel">
   <p class="title">${esc(profile.title)}</p>
   <p class="tag">${esc(profile.tagline)}<span class="cur" aria-hidden="true"></span></p>
   <p class="dim">pipeline: ${stages.map((s) => esc(s.label.toLowerCase())).join(' → ')}</p>
-  ${buttons}
-</header>`
+  ${btns('\n  <a class="btn" href="#ai">AI workflow</a>')}
+</header>
+
+<section id="ai" class="panel ai" aria-labelledby="h-ai">
+  ${h2('h-ai', './ai --workflow')}
+  <p class="ai-lead">${esc(ai.lead)}</p>
+  <dl class="ai-rows">${ai.stack
+    .map((r) => `<div class="ai-row"><dt>${esc(r.tool)}</dt><dd>${esc(r.how)}</dd></div>`)
+    .join('')}</dl>
+  <h3 class="lang"><span class="pr">$</span> ls skills/</h3>${chips(ai.skills)}
+  <p class="dim ai-proof">${esc(ai.proof)}</p>
+</section>`
 
 const pipeline = `<section id="pipeline" class="scene" data-scene aria-labelledby="h-pipe"><div class="stage">
   ${h2('h-pipe', './pipeline --stages')}
@@ -46,6 +57,7 @@ const shield = `<section id="shield" class="scene" data-scene aria-labelledby="h
     <h2 id="h-shield">Security is a pipeline stage, not an afterthought</h2>
     <ul class="ev">${evidence.map((t) => `<li><span class="ok">[PASS]</span> ${esc(t)}</li>`).join('')}</ul>
   </div>
+  <p class="hint" aria-hidden="true">move the cursor over the shield · click to send a pulse</p>
 </div></section>`
 
 const experience = `<section id="experience" class="panel" aria-labelledby="h-exp">
@@ -119,6 +131,10 @@ export function init(): void {
   const nodes = [...tl.querySelectorAll('.job')]
   const proj = app.querySelector<HTMLElement>('#projects')!
   const cards = [...proj.querySelectorAll('.proj')]
+  // [PASS] lines: scroll progress only flips a class; CSS eases the reveal in time, so wheel ticks never read as steps.
+  const shieldAt = scenes.findIndex((s) => s.id === 'shield')
+  const evidenceEls = [...app.querySelectorAll('.ev li')]
+  const EV_AT = [0.08, 0.28, 0.48, 0.68]
   let raf = 0
   const frame = () => {
     raf = 0
@@ -138,6 +154,7 @@ export function init(): void {
     proj.style.setProperty('--laser', `${(ly - pr.top).toFixed(1)}px`)
     proj.classList.toggle('scanning', pr.top < ly && pr.bottom > ly)
     cards.forEach((c, i) => c.classList.toggle('patched', patched[i]))
+    evidenceEls.forEach((li, i) => li.classList.toggle('on', sp[shieldAt] > EV_AT[i]))
   }
   const onScroll = () => {
     if (!raf) raf = requestAnimationFrame(frame)
