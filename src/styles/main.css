@@ -292,7 +292,7 @@ html[data-logo-on] #experience { background-color: rgba(5, 8, 10, 0.74); }
 /* stage details: what was achieved (and why it matters), then the value it gave */
 .ov-o { margin: 0.6rem 0 0; display: grid; gap: 0.5rem; }
 .ov-o div { display: grid; gap: 0.1rem; }
-.ov-o dt { color: var(--green); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.ov-o dt { white-space: nowrap; color: var(--green); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .ov-o dd { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--fg); text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   .ov-o div { animation: rowIn 0.6s var(--ease) calc(0.25s + var(--i) * 0.18s) both; }
@@ -302,7 +302,7 @@ html[data-logo-on] #experience { background-color: rgba(5, 8, 10, 0.74); }
     html:not(.no-gl) .ov .seg { grid-column: 1 / -1; margin-bottom: 0.2rem; }
     html:not(.no-gl) .ov .ov-t, html:not(.no-gl) .ov .ov-d, html:not(.no-gl) .ov .chips, html:not(.no-gl) .ov .ov-steps, html:not(.no-gl) .ov .ov-log { grid-column: 1; }
     html:not(.no-gl) .ov .ov-o { grid-column: 2; grid-row: 2 / span 4; margin-top: 0.7rem; }
-    .ov-o div { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0 0.9rem; }
+    .ov-o div { grid-template-columns: 8.4rem minmax(0, 1fr); gap: 0 0.8rem; }
     .ov-o dt { padding-top: 0.2rem; }
   }
 }

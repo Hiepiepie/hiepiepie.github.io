@@ -44,7 +44,7 @@ export const stages: Stage[] = [
     tools: ['Kubernetes', 'Istio', 'AWS EKS', 'Azure', 'StackIT'],
   },
   {
-    id: 'observe', label: 'Observe', demo: 'metric spikes → alert fires → on-call',
+    id: 'observe', label: 'Monitoring', demo: 'metric spikes → alert fires → on-call',
     achieved: 'Ran monitoring and logging on Prometheus, Grafana and ELK, plus on-call and incident response for the Deutsche Bahn billing system. Alerts and dashboards show platform state, and on-call acts on them.',
     benefit: 'Components held to their SLAs, with AWS cost and scalability managed across several accounts.',
     tools: ['Prometheus', 'Grafana', 'ELK', 'Promtail'],
