@@ -208,6 +208,11 @@ p { margin: 0.4rem 0; }
 /* while a logo is drawn beside a card, the experience panel lets a little more of the canvas through */
 #experience { transition: background-color 0.4s var(--ease); }
 html[data-logo-on] #experience { background-color: rgba(5, 8, 10, 0.74); }
+/* no hover (phones, tablets): the logo sits right behind the text, so the panels let far more of the canvas through */
+@media (hover: none), (pointer: coarse) {
+  html[data-logo-on] #experience { background-color: rgba(5, 8, 10, 0.3); }
+  .ai { background: linear-gradient(180deg, rgba(57, 255, 136, 0.05), transparent 40%), rgba(5, 8, 10, 0.34); }
+}
 .badges { display: grid; gap: 0.6rem; margin-top: 0.7rem; }
 .badges li { border: 1px solid var(--amber); padding: 0.5rem 0.8rem; display: flex; flex-direction: column; }
 .badges b { color: var(--amber); }

@@ -7,7 +7,10 @@ import type { Logo } from './logo-kit'
  * Hover a job or a certification in the experience section and its logo is drawn in the gutter beside the card:
  * the outline traces itself, then the extruded face fills in. Sides alternate in DOM order (right, left, right ...).
  * Move away and it fades out. Geometry comes from logos-data.ts, fetched the first time a logo is needed.
+ * Without a hover pointer (phones, tablets) the card crossing the middle of the screen gets its logo instead,
+ * drawn straight behind it and kept faint so the text stays readable.
  */
+const BACK = 0.3 // peak opacity of a logo that sits behind text
 const factory: SceneFactory = () => {
   const group = new Group()
   const root = document.documentElement
@@ -53,8 +56,29 @@ const factory: SceneFactory = () => {
     root.addEventListener('pointerleave', onLeave)
   }
 
+  /** No hover: follow the scroll. The card holding the middle of the viewport is the one to show. */
+  const follow = () => {
+    const mid = innerHeight / 2
+    for (const el of document.querySelectorAll<HTMLElement>('#experience [data-logo]')) {
+      const r = el.getBoundingClientRect()
+      if (r.top <= mid && r.bottom >= mid) {
+        if (el !== wantEl) {
+          wantEl = el
+          wantKey = el.dataset.logo ?? null
+          if (wantKey) {
+            ensure(wantKey)
+            root.setAttribute('data-logo-on', wantKey)
+          }
+        }
+        return
+      }
+    }
+    // between cards: keep the last one until another takes over
+  }
+
   const update = (f: Frame) => {
-    if (wantEl && !wantEl.matches(':hover')) onLeave() // belt and braces: scrolling can move content under a still cursor
+    if (!fine) follow()
+    else if (wantEl && !wantEl.matches(':hover')) onLeave() // belt and braces: scrolling can move content under a still cursor
     const W = innerWidth
     const H = innerHeight
     const k = (2 * 6 * Math.tan((50 / 2) * (Math.PI / 180))) / H // world units per CSS pixel at z = 0
@@ -81,6 +105,15 @@ const factory: SceneFactory = () => {
 
       if (on && r && panel) {
         const aspect = Math.min(logo.w, logo.h) / Math.max(logo.w, logo.h)
+        if (!fine) {
+          // behind the card: centred on it, as wide as the card allows
+          const L = Math.min(r.width * 0.78, 320) * (aspect > 0.7 ? 0.7 : 1)
+          const hpx = (L * logo.h) / Math.max(logo.w, logo.h)
+          const cy = Math.min(H - hpx / 2 - 16, Math.max(hpx / 2 + 60, r.top + r.height / 2))
+          if (!logo.placed) { logo.x = W / 2; logo.y = cy; logo.placed = true } else logo.y = damp(logo.y, cy, f.dt, 10)
+          logo.x = W / 2
+          logo.g.scale.setScalar(L * k)
+        } else {
         const gutter = side > 0 ? W - panel.right : panel.left
         // px, the logo's longest side; 0.82 leaves room for the tilt, which perspective makes larger on its near edge
         const L = Math.min(330, Math.max(190, gutter * 0.95 + 30)) * 0.82 * (aspect > 0.7 ? 0.78 : 1)
@@ -102,11 +135,13 @@ const factory: SceneFactory = () => {
           logo.y = damp(logo.y, cy, f.dt, 12)
         }
         logo.g.scale.setScalar(L * k)
+        }
       }
       logo.g.position.set((logo.x - W / 2) * k, (H / 2 - logo.y) * k, 0)
       const sway = f.reduced ? 0 : Math.sin(f.time * 0.7) * 0.06
-      logo.g.rotation.set(f.reduced ? 0 : f.pointer.y * 0.1, -side * 0.3 + sway + (f.reduced ? 0 : f.pointer.x * 0.1), 0)
-      look(logo, logo.v, logo.d)
+      if (fine) logo.g.rotation.set(f.reduced ? 0 : f.pointer.y * 0.1, -side * 0.3 + sway + (f.reduced ? 0 : f.pointer.x * 0.1), 0)
+      else logo.g.rotation.set(0, sway * 1.5, 0)
+      look(logo, logo.v, logo.d, fine ? 1 : BACK)
     }
   }
 

@@ -61,7 +61,7 @@ Error: expect(received).toEqual(expected) // deep equality
       - heading "Hieu Le" [level=1] [ref=e24]
       - paragraph [ref=e25]: Senior Platform Engineer · DevSecOps
       - paragraph [ref=e26]: Kubernetes, GitOps and security automation for regulated, multi-cloud platforms.
-      - paragraph [ref=e28]: "pipeline: code → build → scan → deploy → run → observe"
+      - paragraph [ref=e28]: "pipeline: code → build → scan → deploy → run → monitoring"
       - paragraph [ref=e29]:
         - link "Download CV (PDF)" [ref=e30] [cursor=pointer]:
           - /url: /Hieu_Le_CV.pdf
@@ -132,7 +132,7 @@ Error: expect(received).toEqual(expected) // deep equality
               - listitem: "Achieved: Owned the EKS architecture (Helm, Istio) and ran cloud environments on StackIT and Azure for a German administration. Databases are encrypted, highly available across multiple datacenters and meet GDPR."
               - listitem: "Value proposition: Highly available platforms across AWS, Azure and StackIT, with GDPR-compliant data."
           - listitem [ref=e73]:
-            - text: STAGE 6/6 · Observe
+            - text: STAGE 6/6 · Monitoring
             - list:
               - listitem [ref=e74]: Prometheus
               - listitem [ref=e75]: Grafana
@@ -407,7 +407,7 @@ Error: expect(received).toEqual(expected) // deep equality
 ```ts
   1  | import { expect, test } from '@playwright/test';
   2  | 
-  3  | const STAGES = ['Code', 'Build', 'Scan', 'Deploy', 'Run', 'Observe'];
+  3  | const STAGES = ['Code', 'Build', 'Scan', 'Deploy', 'Run', 'Monitoring'];
   4  | 
   5  | test('loads cleanly, serves CV, makes no third-party requests', async ({ page }) => {
   6  |   const problems: string[] = [];

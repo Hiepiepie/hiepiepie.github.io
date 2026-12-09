@@ -82,14 +82,14 @@ export function build(data: LogoData): Logo {
   return { g, w: data.w, h: data.h, lines, face: [...faces.values()], side: [...sides.values()], edge: [...edges.values()], v: 0, d: 0, x: 0, y: 0, placed: false, geos }
 }
 
-/** Outline traces itself (d), the face fills in (v). */
-export function look(logo: Logo, v: number, d: number): void {
+/** Outline traces itself (d), the face fills in (v). `a` caps the overall opacity (background use behind text). */
+export function look(logo: Logo, v: number, d: number, a = 1): void {
   const draw = sm(0, 1, d)
   for (const { l, n } of logo.lines) l.geometry.setDrawRange(0, Math.floor(n * draw))
   const fill = sm(0.4, 1, v)
-  for (const m of logo.face) m.opacity = fill * 0.92
-  for (const m of logo.side) m.opacity = fill * 0.92
-  for (const m of logo.edge) m.opacity = v * (1 - 0.55 * sm(0.5, 1, d))
+  for (const m of logo.face) m.opacity = fill * 0.92 * a
+  for (const m of logo.side) m.opacity = fill * 0.92 * a
+  for (const m of logo.edge) m.opacity = v * (1 - 0.55 * sm(0.5, 1, d)) * a
 }
 
 export function dispose(logo: Logo): void {

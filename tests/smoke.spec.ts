@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const STAGES = ['Code', 'Build', 'Scan', 'Deploy', 'Run', 'Observe'];
+const STAGES = ['Code', 'Build', 'Scan', 'Deploy', 'Run', 'Monitoring'];
 
 test('loads cleanly, serves CV, makes no third-party requests', async ({ page }) => {
   const problems: string[] = [];

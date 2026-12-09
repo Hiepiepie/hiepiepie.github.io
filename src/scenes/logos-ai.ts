@@ -6,7 +6,9 @@ import type { Logo } from './logo-kit'
 /**
  * Hover the AI section and the logos of the tools named in it (Claude, Codex, Antigravity) travel in a line down one gutter;
  * the next pass runs up the other gutter, and so on. Each logo traces its outline as it enters. Move away and the line fades.
+ * Without a hover pointer the line runs whenever the section is on screen, down the middle and faint, behind the text.
  */
+const BACK = 0.26 // peak opacity of a logo that sits behind text
 const KEYS = ['claude', 'codex', 'antigravity']
 const PASS = 5.5 // seconds per pass
 const GAP = 0.22 // spacing between neighbours, as a fraction of the track
@@ -33,7 +35,8 @@ const factory: SceneFactory = () => {
 
   const update = (f: Frame) => {
     const el = document.getElementById('ai')
-    if (hovering && el && !el.matches(':hover')) hovering = false // scrolling can move the section from under a still cursor
+    if (!fine) hovering = true // the scene only updates while the section is on screen
+    else if (hovering && el && !el.matches(':hover')) hovering = false // scrolling can move the section from under a still cursor
     if (hovering && !logos.length && !loading) {
       loading = true
       Promise.all(KEYS.map(loadLogo))
@@ -76,15 +79,15 @@ const factory: SceneFactory = () => {
       const down = left
       const y = down || f.reduced ? top + s * (bot - top) : bot - s * (bot - top)
       const gutter = left ? panel.left : W - panel.right
-      const L = Math.min(170, Math.max(110, gutter * 0.62)) * 0.82
+      const L = fine ? Math.min(170, Math.max(110, gutter * 0.62)) * 0.82 : Math.min(W * 0.46, 200)
       const half = L * 0.64 + 10
-      const cx0 = gutter - L >= 28 ? (left ? gutter / 2 : W - gutter / 2) : left ? panel.left - L / 2 + L * 0.35 : panel.right + L / 2 - L * 0.35
+      const cx0 = !fine ? W / 2 : gutter - L >= 28 ? (left ? gutter / 2 : W - gutter / 2) : left ? panel.left - L / 2 + L * 0.35 : panel.right + L / 2 - L * 0.35
       const cx = Math.min(W - half, Math.max(half, cx0))
       logo.g.scale.setScalar(L * k)
       logo.g.position.set((cx - W / 2) * k, (H / 2 - y) * k, 0)
       const t = f.reduced ? 0 : f.time
-      logo.g.rotation.set(f.reduced ? 0 : f.pointer.y * 0.08, -side * 0.3 + Math.sin(t * 0.9 + i) * 0.12, Math.sin(t * 0.7 + i * 1.7) * 0.04)
-      look(logo, v, logo.d)
+      logo.g.rotation.set(f.reduced ? 0 : f.pointer.y * 0.08, (fine ? -side * 0.3 : 0) + Math.sin(t * 0.9 + i) * 0.12, Math.sin(t * 0.7 + i * 1.7) * 0.04)
+      look(logo, v, logo.d, fine ? 1 : BACK)
     })
   }
 
