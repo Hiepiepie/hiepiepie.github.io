@@ -68,7 +68,7 @@ export async function start(onFirstFrame: () => void): Promise<void> {
       console.error(e)
     }
   }
-  await Promise.all([load(() => import('../scenes/pipeline')), load(() => import('../scenes/shield'))])
+  await Promise.all([load(() => import('../scenes/pipeline')), load(() => import('../scenes/shield')), load(() => import('../scenes/logos')), load(() => import('../scenes/logos-ai'))])
   // Draw in page order: import resolution order is arbitrary, and later passes composite on top.
   const top = (s: Scene) => document.getElementById(s.id)?.getBoundingClientRect().top ?? 0
   scenes.sort((a, b) => top(a) - top(b))
@@ -111,7 +111,7 @@ export async function start(onFirstFrame: () => void): Promise<void> {
     // Render when something is visible; once more after the last one hides, to clear the canvas.
     if (any || drawn) {
       renderer.clear()
-      if (ink && any && !reduced) ink.render(dt, now / 1000, ptr.x, ptr.y, ptr.active, sv, camera.aspect)
+      if (ink && live.some((l) => l.s.ink !== false) && !reduced) ink.render(dt, now / 1000, ptr.x, ptr.y, ptr.active, sv, camera.aspect)
       const vh = innerHeight
       for (const { s, el } of live) {
         // How far this section has scrolled in / out, smoothed so wheel ticks never read as steps.

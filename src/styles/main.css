@@ -37,7 +37,7 @@ main { width: min(100%, 62rem); margin: 0 auto; padding: var(--bar) clamp(0.75re
 .bar-act a:hover { border-color: var(--cyan); color: var(--cyan); }
 .bar-act .bar-cv { background: var(--green); border-color: var(--green); color: #02140a; font-weight: 700; }
 .bar-act .bar-cv:hover { background: #7dffb4; color: #02140a; }
-@media (max-width: 40rem) { .bar-nav .bar-contact { display: none; } .bar a { padding: 0 0.5rem; } .bar-act a { padding: 0 0.6rem; } }
+@media (max-width: 40rem) { .bar-nav .bar-contact, .bar-act .bar-mail { display: none; } .bar a { padding: 0 0.38rem; } .bar-act a { padding: 0 0.6rem; } }
 main > section, main > header { margin-block: clamp(1rem, 4vw, 2rem); }
 .panel { background: var(--panel); border: 1px solid var(--line); padding: clamp(1rem, 4vw, 2rem); }
 footer.panel { width: min(calc(100% - 2 * clamp(0.75rem, 4vw, 2rem)), 58rem); margin: 2rem auto; }
@@ -205,6 +205,9 @@ p { margin: 0.4rem 0; }
   content: ''; position: absolute; left: calc(-1.75rem + 1px); top: 0.3em; width: 12px; height: 12px; border: 2px solid var(--green);
   background: var(--green); box-shadow: 0 0 10px rgba(57, 255, 136, 0.6); transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
+/* while a logo is drawn beside a card, the experience panel lets a little more of the canvas through */
+#experience { transition: background-color 0.4s var(--ease); }
+html[data-logo-on] #experience { background-color: rgba(5, 8, 10, 0.74); }
 .badges { display: grid; gap: 0.6rem; margin-top: 0.7rem; }
 .badges li { border: 1px solid var(--amber); padding: 0.5rem 0.8rem; display: flex; flex-direction: column; }
 .badges b { color: var(--amber); }
@@ -286,7 +289,7 @@ p { margin: 0.4rem 0; }
 }
 @keyframes logIn { from { opacity: 0; transform: translateX(-0.5rem); } to { opacity: 1; transform: none; } }
 
-/* stage details: what was achieved, how it helps the organisation, the benefit reached */
+/* stage details: what was achieved (and why it matters), then the value it gave */
 .ov-o { margin: 0.6rem 0 0; display: grid; gap: 0.5rem; }
 .ov-o div { display: grid; gap: 0.1rem; }
 .ov-o dt { color: var(--green); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -302,8 +305,6 @@ p { margin: 0.4rem 0; }
     .ov-o div { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0 0.9rem; }
     .ov-o dt { padding-top: 0.2rem; }
   }
-  /* phones: keep the card short, so show the organisation-level lines; the full text stays in the stage list */
-  @media (max-width: 51.99rem) { html:not(.no-gl) .ov-o .achieved { display: none; } }
 }
 @keyframes rowIn { from { opacity: 0; transform: translateY(0.4rem); } to { opacity: 1; transform: none; } }
 html.no-gl .ov-o, html:not(.js) .ov-o { display: none; }

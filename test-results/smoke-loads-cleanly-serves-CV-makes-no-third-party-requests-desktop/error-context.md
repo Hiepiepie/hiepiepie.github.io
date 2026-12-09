@@ -33,358 +33,373 @@ Error: expect(received).toEqual(expected) // deep equality
     - generic [ref=e4]:
       - list [ref=e5]:
         - listitem [ref=e6]:
-          - link "AI" [ref=e7] [cursor=pointer]:
-            - /url: "#ai"
+          - link "Top" [ref=e7] [cursor=pointer]:
+            - /url: "#top"
         - listitem [ref=e8]:
-          - link "Experience" [ref=e9] [cursor=pointer]:
-            - /url: "#experience"
+          - link "Pipeline" [ref=e9] [cursor=pointer]:
+            - /url: "#pipeline"
         - listitem [ref=e10]:
-          - link "Projects" [ref=e11] [cursor=pointer]:
-            - /url: "#projects"
+          - link "Experience" [ref=e11] [cursor=pointer]:
+            - /url: "#experience"
         - listitem [ref=e12]:
-          - link "Contact" [ref=e13] [cursor=pointer]:
+          - link "AI" [ref=e13] [cursor=pointer]:
+            - /url: "#ai"
+        - listitem [ref=e14]:
+          - link "Projects" [ref=e15] [cursor=pointer]:
+            - /url: "#projects"
+        - listitem [ref=e16]:
+          - link "Contact" [ref=e17] [cursor=pointer]:
             - /url: "#contact"
-      - paragraph [ref=e14]:
-        - link "CV" [ref=e15] [cursor=pointer]:
+      - paragraph [ref=e18]:
+        - link "CV" [ref=e19] [cursor=pointer]:
           - /url: /Hieu_Le_CV.pdf
-        - link "Email" [ref=e16] [cursor=pointer]:
+        - link "Email" [ref=e20] [cursor=pointer]:
           - /url: mailto:lehieu.jo@gmail.com
-  - main [ref=e17]:
-    - generic [ref=e18]:
-      - paragraph [ref=e19]: $ whoami
-      - heading "Hieu Le" [level=1] [ref=e20]
-      - paragraph [ref=e21]: Senior Platform Engineer · DevSecOps
-      - paragraph [ref=e22]: Kubernetes, GitOps and security automation for regulated, multi-cloud platforms.
-      - paragraph [ref=e24]: "pipeline: code → build → scan → deploy → run → observe"
-      - paragraph [ref=e25]:
-        - link "Download CV (PDF)" [ref=e26] [cursor=pointer]:
+  - main [ref=e21]:
+    - generic [ref=e22]:
+      - paragraph [ref=e23]: $ whoami
+      - heading "Hieu Le" [level=1] [ref=e24]
+      - paragraph [ref=e25]: Senior Platform Engineer · DevSecOps
+      - paragraph [ref=e26]: Kubernetes, GitOps and security automation for regulated, multi-cloud platforms.
+      - paragraph [ref=e28]: "pipeline: code → build → scan → deploy → run → observe"
+      - paragraph [ref=e29]:
+        - link "Download CV (PDF)" [ref=e30] [cursor=pointer]:
           - /url: /Hieu_Le_CV.pdf
-        - link "AI workflow" [ref=e27] [cursor=pointer]:
+        - link "AI workflow" [ref=e31] [cursor=pointer]:
           - /url: "#ai"
-        - link "LinkedIn" [ref=e28] [cursor=pointer]:
+        - link "LinkedIn" [ref=e32] [cursor=pointer]:
           - /url: https://www.linkedin.com/in/hieule148/
-        - link "lehieu.jo@gmail.com" [ref=e29] [cursor=pointer]:
+        - link "lehieu.jo@gmail.com" [ref=e33] [cursor=pointer]:
           - /url: mailto:lehieu.jo@gmail.com
-        - link "+84 8696 41612" [ref=e30] [cursor=pointer]:
+        - link "+84 8696 41612" [ref=e34] [cursor=pointer]:
           - /url: tel:+84869641612
-    - region "$ ./ai --workflow" [ref=e31]:
-      - heading "$ ./ai --workflow" [level=2] [ref=e32]
-      - paragraph [ref=e33]: "Claude Code and Antigravity are part of how I plan, build and verify software every day. I engineer the harness around the model: written rules, test gates and independent review keep the result something I can stand behind."
-      - generic [ref=e34]:
-        - generic [ref=e35]:
-          - term [ref=e36]: Claude Code
-          - definition [ref=e37]: Daily driver for agentic coding, refactors and reviews. Project rules, custom skills and sub-agents form the harness that encodes how I want work done.
-        - generic [ref=e38]:
-          - term [ref=e39]: Antigravity
-          - definition [ref=e40]: Agent-first IDE run alongside Claude Code inside the same harness of project rules; used for scoping interviews and planning before code is written.
-        - generic [ref=e41]:
-          - term [ref=e42]: Agent Factory
-          - definition [ref=e43]: Multi-agent harness of architect, builder, verifier and tester. Work is gated by written acceptance criteria and live-runtime tests, not by the builder grading itself.
-        - generic [ref=e44]:
-          - term [ref=e45]: Local models
-          - definition [ref=e46]: Ollama coding agents (Gemma, Qwen) and a ComfyUI media stack on a local GPU, wrapped in a sandboxed harness of scoped file and command tools.
-        - generic [ref=e47]:
-          - term [ref=e48]: MCP tooling
-          - definition [ref=e49]: Blender, DaVinci Resolve and 21st.dev wired into the agent harness for 3D, video and UI work.
-        - generic [ref=e50]:
-          - term [ref=e51]: LLMs in production
-          - definition [ref=e52]: "Architectural decision-maker for an LLM platform on Azure Foundry and StackIT: FastAPI service layer, Kubernetes, GitOps. M.Sc. thesis on LLM and RAG systems."
-      - heading "$ ls skills/" [level=3] [ref=e53]
-      - list [ref=e54]:
-        - listitem [ref=e55]: Agent harness engineering
-        - listitem [ref=e56]: Claude Code skills
-        - listitem [ref=e57]: Sub-agent design
-        - listitem [ref=e58]: Prompt and context engineering
-        - listitem [ref=e59]: Knowledge-graph context (graphify)
-        - listitem [ref=e60]: Agent evals and QA gates
-        - listitem [ref=e61]: impeccable
-        - listitem [ref=e62]: frontend-design
-        - listitem [ref=e63]: browser-qa
-        - listitem [ref=e64]: webapp-testing
-        - listitem [ref=e65]: ponytail
-        - listitem [ref=e66]: hyperframes
-        - listitem [ref=e67]: ffmpeg
-        - listitem [ref=e68]: blender-mcp
-        - listitem [ref=e69]: hf-cli
-      - paragraph [ref=e70]: This portfolio was built with Claude Code and ships with a typecheck, a Playwright test harness, bundle-size budgets and a dependency audit.
-    - region "$ ./pipeline --stages" [ref=e71]:
-      - generic [ref=e72]:
-        - heading "$ ./pipeline --stages" [level=2] [ref=e73]
-        - list [ref=e74]:
-          - listitem [ref=e75]:
+    - region "$ ./pipeline --stages" [ref=e35]:
+      - generic [ref=e36]:
+        - heading "$ ./pipeline --stages" [level=2] [ref=e37]
+        - list [ref=e38]:
+          - listitem [ref=e39]:
             - text: STAGE 1/6 · Code
             - list:
-              - listitem [ref=e76]: Python
-              - listitem [ref=e77]: FastAPI
-              - listitem [ref=e78]: TypeScript
-              - listitem [ref=e79]: Kotlin
-              - listitem [ref=e80]: Spring
-            - list [ref=e81]:
-              - listitem: "Achieved: Built Python/FastAPI services between applications and the LLM, plus Kotlin/Spring Boot backends and React/TypeScript frontends."
-              - listitem: "Helps: A hybrid backend and platform engineer: application code and the platform it runs on are designed together, not handed over."
-              - listitem: "Benefit: An LLM platform in production on Azure Foundry and StackIT, reachable through a clean service layer."
-          - listitem [ref=e82]:
+              - listitem [ref=e40]: Python
+              - listitem [ref=e41]: FastAPI
+              - listitem [ref=e42]: TypeScript
+              - listitem [ref=e43]: Kotlin
+              - listitem [ref=e44]: Spring
+            - list [ref=e45]:
+              - listitem: "Achieved: Built Python/FastAPI services between applications and the LLM, Kotlin/Spring Boot backends and React/TypeScript frontends. Application code and the platform it runs on are designed together, not handed over."
+              - listitem: "Value proposition: An LLM system in production on Azure Foundry and StackIT, behind a FastAPI service layer."
+          - listitem [ref=e46]:
             - text: STAGE 2/6 · Build
             - list:
-              - listitem [ref=e83]: Docker
-              - listitem [ref=e84]: GitHub Actions
-              - listitem [ref=e85]: GitLab CI
-              - listitem [ref=e86]: Jenkins
-            - list [ref=e87]:
-              - listitem: "Achieved: Automated the whole image lifecycle, from build to provisioning, in Docker and Kubernetes, with CI/CD on GitLab, Jenkins and GitHub Actions."
-              - listitem: "Helps: Releases are produced by the pipeline, not by hand, so every build follows the same path."
-              - listitem: "Benefit: Fully automated, repeatable delivery that feeds straight into scanning and deployment."
-          - listitem [ref=e88]:
+              - listitem [ref=e47]: Docker
+              - listitem [ref=e48]: GitHub Actions
+              - listitem [ref=e49]: GitLab CI
+              - listitem [ref=e50]: Jenkins
+            - list [ref=e51]:
+              - listitem: "Achieved: Automated the image lifecycle from build to provisioning in Docker and Kubernetes, with CI/CD on GitLab, Jenkins and GitHub Actions. The pipeline produces every release, so every build takes the same path."
+              - listitem: "Value proposition: Repeatable releases. On the Sonepar app, the Jenkins and GitLab pipelines also cut build failures."
+          - listitem [ref=e52]:
             - text: STAGE 3/6 · Scan
             - list:
-              - listitem [ref=e89]: Trivy
-              - listitem [ref=e90]: SonarQube
-              - listitem [ref=e91]: Renovate
-              - listitem [ref=e92]: KMS
-              - listitem [ref=e93]: Secret management
-            - list [ref=e94]:
-              - listitem: "Achieved: Put Trivy and SonarQube on every build, automated code-security and license checks, and added Renovate, KMS-backed encryption and managed secrets."
-              - listitem: "Helps: Security runs on every change instead of at the end, and nothing sensitive lives in git."
-              - listitem: "Benefit: Vulnerable images and code are stopped at the gate, before anything reaches a cluster."
-          - listitem [ref=e95]:
+              - listitem [ref=e53]: Trivy
+              - listitem [ref=e54]: SonarQube
+              - listitem [ref=e55]: Renovate
+              - listitem [ref=e56]: KMS
+              - listitem [ref=e57]: Secret management
+            - list [ref=e58]:
+              - listitem: "Achieved: Put Trivy and SonarQube on every build, automated code-security and license checks, and added Renovate, KMS-backed encryption and managed secrets. Checks run on every change, not at the end, and nothing sensitive lives in git."
+              - listitem: "Value proposition: Vulnerable images and code stop at the gate, before they reach a cluster."
+          - listitem [ref=e59]:
             - text: STAGE 4/6 · Deploy
             - list:
-              - listitem [ref=e96]: Terraform
-              - listitem [ref=e97]: Helm
-              - listitem [ref=e98]: Kustomize
-              - listitem [ref=e99]: ArgoCD
-              - listitem [ref=e100]: GitOps
-            - list [ref=e101]:
-              - listitem: "Achieved: Delivered hardened Kubernetes through GitOps (ArgoCD, Helm, Kustomize), with Terraform for infrastructure on StackIT, Azure and AWS."
-              - listitem: "Helps: Git is the source of truth: every change to an environment is reviewed, versioned and reproducible."
-              - listitem: "Benefit: Design contributions won customer architecture approval for the AI Approval System."
-          - listitem [ref=e102]:
+              - listitem [ref=e60]: Terraform
+              - listitem [ref=e61]: Helm
+              - listitem [ref=e62]: Kustomize
+              - listitem [ref=e63]: ArgoCD
+              - listitem [ref=e64]: GitOps
+            - list [ref=e65]:
+              - listitem: "Achieved: Delivered hardened Kubernetes through GitOps (ArgoCD, Helm, Kustomize), with Terraform for infrastructure on StackIT, Azure and AWS. Git is the source of truth: every change to an environment is reviewed, versioned and reproducible."
+              - listitem: "Value proposition: Design contributions won customer architecture approval for the AI Approval System."
+          - listitem [ref=e66]:
             - text: STAGE 5/6 · Run
             - list:
-              - listitem [ref=e103]: Kubernetes
-              - listitem [ref=e104]: Istio
-              - listitem [ref=e105]: AWS EKS
-              - listitem [ref=e106]: Azure
-              - listitem [ref=e107]: StackIT
-            - list [ref=e108]:
-              - listitem: "Achieved: Owned the architecture on EKS with Helm and Istio, and ran cloud environments on StackIT and Azure for a German administration."
-              - listitem: "Helps: Regulated workloads run on encrypted, highly available multi-datacenter databases that meet GDPR."
-              - listitem: "Benefit: Platforms that stay available and compliant across multiple clouds."
-          - listitem [ref=e109]:
+              - listitem [ref=e67]: Kubernetes
+              - listitem [ref=e68]: Istio
+              - listitem [ref=e69]: AWS EKS
+              - listitem [ref=e70]: Azure
+              - listitem [ref=e71]: StackIT
+            - list [ref=e72]:
+              - listitem: "Achieved: Owned the EKS architecture (Helm, Istio) and ran cloud environments on StackIT and Azure for a German administration. Databases are encrypted, highly available across multiple datacenters and meet GDPR."
+              - listitem: "Value proposition: Highly available platforms across AWS, Azure and StackIT, with GDPR-compliant data."
+          - listitem [ref=e73]:
             - text: STAGE 6/6 · Observe
             - list:
-              - listitem [ref=e110]: Prometheus
-              - listitem [ref=e111]: Grafana
-              - listitem [ref=e112]: ELK
-              - listitem [ref=e113]: Promtail
-            - list [ref=e114]:
-              - listitem: "Achieved: Ran monitoring and logging with Prometheus, Grafana and ELK, plus on-call and incident response for the Deutsche Bahn billing system."
-              - listitem: "Helps: Alerts and dashboards show the state of the platform, and on-call has what it needs to respond."
-              - listitem: "Benefit: Components held to their SLAs, with multi-account AWS cost and scalability kept under control."
-        - generic [aria-hidden] [ref=e115]:
-          - paragraph [ref=e123]: STAGE 1/6 · Code
-          - paragraph [ref=e124]:
+              - listitem [ref=e74]: Prometheus
+              - listitem [ref=e75]: Grafana
+              - listitem [ref=e76]: ELK
+              - listitem [ref=e77]: Promtail
+            - list [ref=e78]:
+              - listitem: "Achieved: Ran monitoring and logging on Prometheus, Grafana and ELK, plus on-call and incident response for the Deutsche Bahn billing system. Alerts and dashboards show platform state, and on-call acts on them."
+              - listitem: "Value proposition: Components held to their SLAs, with AWS cost and scalability managed across several accounts."
+        - generic [aria-hidden] [ref=e79]:
+          - paragraph [ref=e87]: STAGE 1/6 · Code
+          - paragraph [ref=e88]:
             - text: $
-            - generic [ref=e125]: git push → pull request → review
-          - generic [ref=e126]:
-            - generic [ref=e127]:
-              - term [ref=e128]: Achieved
-              - definition [ref=e129]: Built Python/FastAPI services between applications and the LLM, plus Kotlin/Spring Boot backends and React/TypeScript frontends.
-            - generic [ref=e130]:
-              - term [ref=e131]: Helps
-              - definition [ref=e132]: "A hybrid backend and platform engineer: application code and the platform it runs on are designed together, not handed over."
-            - generic [ref=e133]:
-              - term [ref=e134]: Benefit
-              - definition [ref=e135]: An LLM platform in production on Azure Foundry and StackIT, reachable through a clean service layer.
+            - generic [ref=e89]: git push → pull request → review
+          - generic [ref=e90]:
+            - generic [ref=e91]:
+              - term [ref=e92]: Achieved
+              - definition [ref=e93]: Built Python/FastAPI services between applications and the LLM, Kotlin/Spring Boot backends and React/TypeScript frontends. Application code and the platform it runs on are designed together, not handed over.
+            - generic [ref=e94]:
+              - term [ref=e95]: Value proposition
+              - definition [ref=e96]: An LLM system in production on Azure Foundry and StackIT, behind a FastAPI service layer.
           - text: $ ✔ ✔
-          - list [ref=e136]:
-            - listitem [ref=e137]: Python
-            - listitem [ref=e138]: FastAPI
-            - listitem [ref=e139]: TypeScript
-            - listitem [ref=e140]: Kotlin
-            - listitem [ref=e141]: Spring
-    - region "Security is a pipeline stage, not an afterthought" [ref=e142]:
-      - generic [ref=e143]:
-        - generic [ref=e144]:
-          - paragraph [ref=e145]: $ trivy fs . && kubectl hardening
-          - heading "Security is a pipeline stage, not an afterthought" [level=2] [ref=e146]
+          - list [ref=e97]:
+            - listitem [ref=e98]: Python
+            - listitem [ref=e99]: FastAPI
+            - listitem [ref=e100]: TypeScript
+            - listitem [ref=e101]: Kotlin
+            - listitem [ref=e102]: Spring
+    - region "Security runs in the pipeline, on every change" [ref=e103]:
+      - generic [ref=e104]:
+        - generic [ref=e105]:
+          - paragraph [ref=e106]: $ workload hardening
+          - heading "Security runs in the pipeline, on every change" [level=2] [ref=e107]
           - list:
             - listitem: "[PASS] Trivy and SonarQube gate every build; Renovate keeps dependencies patched."
             - listitem: "[PASS] KMS-backed encryption and managed secrets: nothing sensitive lives in git."
             - listitem: "[PASS] Hardened Kubernetes delivered through GitOps (ArgoCD, Helm, Kustomize)."
             - listitem: "[PASS] GDPR-compliant, encrypted, highly available multi-datacenter databases."
-        - paragraph [aria-hidden] [ref=e147]: move the cursor over the shield · click to send a pulse
-    - region "$ cat experience.log" [ref=e148]:
-      - heading "$ cat experience.log" [level=2] [ref=e149]
-      - list [ref=e152]:
-        - listitem [ref=e153]:
-          - heading "Senior Platform Engineer · Capgemini SE" [level=3] [ref=e154]
-          - paragraph [ref=e155]: 07.2025 – now · Düsseldorf, DE
-          - list [ref=e156]:
-            - listitem [ref=e157]: Hybrid backend/platform engineer on projects for a German administration.
-            - listitem [ref=e158]: Run cloud environments (StackIT, Azure Foundry); architectural decision-maker for the LLM system.
-            - listitem [ref=e159]: Build Python/FastAPI APIs between services and the LLM.
-          - list [ref=e160]:
-            - listitem [ref=e161]: Kubernetes
-            - listitem [ref=e162]: Terraform
-            - listitem [ref=e163]: Trivy
-            - listitem [ref=e164]: KMS
-            - listitem [ref=e165]: GitOps
-            - listitem [ref=e166]: Istio
-            - listitem [ref=e167]: Azure Foundry
-        - listitem [ref=e168]:
-          - heading "Platform Engineer · Haeger Consulting GmbH" [level=3] [ref=e169]
-          - paragraph [ref=e170]: 08.2023 – 06.2025 · Bonn, DE
-          - list [ref=e171]:
-            - listitem [ref=e172]: AWS infrastructure as code (CloudFormation, Terraform) on EKS with Helm.
-            - listitem [ref=e173]: Automated image build to provisioning lifecycle in Docker and Kubernetes.
-            - listitem [ref=e174]: GDPR-compliant, highly available multi-datacenter databases; Istio and ELK.
-          - list [ref=e175]:
-            - listitem [ref=e176]: Terraform
-            - listitem [ref=e177]: Kubernetes
-            - listitem [ref=e178]: GitOps
-            - listitem [ref=e179]: AWS EKS
-            - listitem [ref=e180]: ECS
-            - listitem [ref=e181]: IAM
-        - listitem [ref=e182]:
-          - heading "Cloud Engineer · Materna Information & Communications SE" [level=3] [ref=e183]
-          - paragraph [ref=e184]: 11.2021 – 08.2023 · Frankfurt, DE
-          - list [ref=e185]:
-            - listitem [ref=e186]: CI/CD with Docker, GitLab, Jenkins and SonarQube for code quality and security.
-            - listitem [ref=e187]: Project lead; serverless backends (Kotlin, Spring Boot) and React/TypeScript frontends.
-          - list [ref=e188]:
-            - listitem [ref=e189]: TypeScript
-            - listitem [ref=e190]: Python
-            - listitem [ref=e191]: AWS
-            - listitem [ref=e192]: Azure DevOps
-        - listitem [ref=e193]:
-          - heading "Software Engineer · Pipepredict GmbH" [level=3] [ref=e194]
-          - paragraph [ref=e195]: 08.2019 – 12.2021 · Darmstadt, DE
-          - list [ref=e196]:
-            - listitem [ref=e197]: Web development with React and Node.js; bachelor thesis on supervised ML for leak detection.
-          - list [ref=e198]:
-            - listitem [ref=e199]: React
-            - listitem [ref=e200]: TypeScript
-            - listitem [ref=e201]: Python
-            - listitem [ref=e202]: Machine Learning
-        - listitem [ref=e203]:
-          - heading "$ ls certs/" [level=3] [ref=e204]
-          - list [ref=e205]:
-            - listitem [ref=e206]:
-              - generic [ref=e207]: Certified Kubernetes Administrator
-              - generic [ref=e208]: The Linux Foundation · 08.2026
-            - listitem [ref=e209]:
-              - generic [ref=e210]: Certified STACKIT Cloud Engineer
-              - generic [ref=e211]: STACKIT · 05.2026
-            - listitem [ref=e212]:
-              - generic [ref=e213]: AWS Developer Associate
-              - generic [ref=e214]: AWS · 08.2022
-    - region "$ ./scan --all projects/" [ref=e215]:
-      - heading "$ ./scan --all projects/" [level=2] [ref=e216]
-      - generic [ref=e217]:
-        - article [ref=e218]:
-          - generic [ref=e219]:
-            - heading "LLM-Infrastructure Delivery" [level=3] [ref=e220]
-            - generic [ref=e221]: ● FINDING
-          - paragraph [ref=e222]: $ scan ./llm-infrastructure-delivery · 02.2025 – now
-          - list [ref=e223]:
-            - listitem [ref=e224]: Platform lead for infrastructure and application integration.
-            - listitem [ref=e225]: GitOps, Kubernetes, Terraform automation on StackIT and Azure Foundry.
-          - list [ref=e226]:
-            - listitem [ref=e227]: Terraform
-            - listitem [ref=e228]: ArgoCD
-            - listitem [ref=e229]: Helm
-            - listitem [ref=e230]: GitHub Actions
-            - listitem [ref=e231]: Prometheus
-            - listitem [ref=e232]: Trivy
-            - listitem [ref=e233]: Renovate
-            - listitem [ref=e234]: SonarQube
-        - article [ref=e235]:
-          - generic [ref=e236]:
-            - heading "AI Approval System" [level=3] [ref=e237]
-            - generic [ref=e238]: ● FINDING
-          - paragraph [ref=e239]: $ scan ./ai-approval-system · 07.2025 – 03.2026
-          - list [ref=e240]:
-            - listitem [ref=e241]: Hardened Kubernetes, code-security automation and license management.
-            - listitem [ref=e242]: Design contributions that won customer architecture approval.
-          - list [ref=e243]:
-            - listitem [ref=e244]: Kubernetes
-            - listitem [ref=e245]: Terraform
-            - listitem [ref=e246]: Kustomize
-            - listitem [ref=e247]: Python
-            - listitem [ref=e248]: StackIT
-            - listitem [ref=e249]: IONOS
-        - article [ref=e250]:
-          - generic [ref=e251]:
-            - heading "Deutsche Bahn Billing System" [level=3] [ref=e252]
-            - generic [ref=e253]: ● FINDING
-          - paragraph [ref=e254]: $ scan ./deutsche-bahn-billing-system · 05.2024 – 06.2025
-          - list [ref=e255]:
-            - listitem [ref=e256]: Multi-account AWS cost and scalability management; on-call and incident response.
-            - listitem [ref=e257]: CloudFormation components held to SLAs.
-          - list [ref=e258]:
-            - listitem [ref=e259]: AWS
-            - listitem [ref=e260]: CloudFormation
-            - listitem [ref=e261]: CloudWatch
-            - listitem [ref=e262]: Grafana
-            - listitem [ref=e263]: ITSM
-        - article [ref=e264]:
-          - generic [ref=e265]:
-            - heading "HMP System" [level=3] [ref=e266]
-            - generic [ref=e267]: ● FINDING
-          - paragraph [ref=e268]: $ scan ./hmp-system · 08.2023 – 05.2024
-          - list [ref=e269]:
-            - listitem [ref=e270]: "Owned architecture: Terraform, EKS, Helm, fully automated CI/CD."
-            - listitem [ref=e271]: Encrypted, highly available multi-datacenter databases for GDPR.
-          - list [ref=e272]:
-            - listitem [ref=e273]: Kubernetes
-            - listitem [ref=e274]: Istio
-            - listitem [ref=e275]: Helm
-            - listitem [ref=e276]: Ansible
-            - listitem [ref=e277]: AWS EKS
-        - article [ref=e278]:
-          - generic [ref=e279]:
-            - heading "Smart Manufacturing Execution System" [level=3] [ref=e280]
-            - generic [ref=e281]: ● FINDING
-          - paragraph [ref=e282]: $ scan ./smart-manufacturing-execution-system · 01.2025 – 10.2025
-          - list [ref=e283]:
-            - listitem [ref=e284]: Full-stack IoT platform across AWS, Alibaba Cloud and on-prem.
-            - listitem [ref=e285]: MQTT messaging and Python data processing.
-          - list [ref=e286]:
-            - listitem [ref=e287]: Next.js
-            - listitem [ref=e288]: NestJS
-            - listitem [ref=e289]: Vue
-            - listitem [ref=e290]: Python
-            - listitem [ref=e291]: Raspberry Pi
-    - region "$ cat education.md" [ref=e292]:
-      - heading "$ cat education.md" [level=2] [ref=e293]
-      - article [ref=e294]:
-        - heading "M.Sc. Computer Science · University of Hagen" [level=3] [ref=e295]
-        - paragraph [ref=e296]: 2023 – 2026
-        - paragraph [ref=e297]: "Thesis: LLM and RAG systems in knowledge management"
-      - article [ref=e298]:
-        - heading "B.Sc. Computer Science · University of Applied Sciences Darmstadt" [level=3] [ref=e299]
-        - paragraph [ref=e300]: 2018 – 2021
-        - paragraph [ref=e301]: "Focus: unsupervised machine learning"
-      - heading "$ locale -a" [level=3] [ref=e302]
-      - list [ref=e303]:
-        - listitem [ref=e304]: English
-        - listitem [ref=e305]: German
-        - listitem [ref=e306]: Vietnamese
-        - listitem [ref=e307]: French (beginner)
-        - listitem [ref=e308]: Chinese (beginner)
-  - contentinfo "$ ./contact.sh" [ref=e309]:
-    - heading "$ ./contact.sh" [level=2] [ref=e310]
-    - paragraph [ref=e311]:
-      - link "Download CV (PDF)" [ref=e312] [cursor=pointer]:
+        - paragraph [aria-hidden] [ref=e108]: move the cursor over the shield · click to send a pulse
+    - region "$ cat experience.log" [ref=e109]:
+      - heading "$ cat experience.log" [level=2] [ref=e110]
+      - list [ref=e113]:
+        - listitem [ref=e114]:
+          - heading "Senior Platform Engineer · Capgemini SE" [level=3] [ref=e115]
+          - paragraph [ref=e116]: 07.2025 – now · Düsseldorf, DE
+          - list [ref=e117]:
+            - listitem [ref=e118]: Hybrid backend/platform engineer on projects for a German administration.
+            - listitem [ref=e119]: Run the cloud environments (StackIT, Azure Foundry) and make the architecture decisions for the LLM system.
+            - listitem [ref=e120]: Build Python/FastAPI APIs between services and the LLM.
+          - list [ref=e121]:
+            - listitem [ref=e122]: Kubernetes
+            - listitem [ref=e123]: Terraform
+            - listitem [ref=e124]: Trivy
+            - listitem [ref=e125]: KMS
+            - listitem [ref=e126]: GitOps
+            - listitem [ref=e127]: Istio
+            - listitem [ref=e128]: Azure Foundry
+        - listitem [ref=e129]:
+          - heading "Platform Engineer · Haeger Consulting GmbH" [level=3] [ref=e130]
+          - paragraph [ref=e131]: 08.2023 – 06.2025 · Bonn, DE
+          - list [ref=e132]:
+            - listitem [ref=e133]: AWS infrastructure as code (CloudFormation, Terraform) on EKS with Helm.
+            - listitem [ref=e134]: Automated image build to provisioning lifecycle in Docker and Kubernetes.
+            - listitem [ref=e135]: GDPR-compliant, highly available multi-datacenter databases; Istio and ELK.
+          - list [ref=e136]:
+            - listitem [ref=e137]: Terraform
+            - listitem [ref=e138]: Kubernetes
+            - listitem [ref=e139]: GitOps
+            - listitem [ref=e140]: AWS EKS
+            - listitem [ref=e141]: ECS
+            - listitem [ref=e142]: IAM
+        - listitem [ref=e143]:
+          - heading "Cloud Engineer · Materna Information & Communications SE" [level=3] [ref=e144]
+          - paragraph [ref=e145]: 11.2021 – 08.2023 · Frankfurt, DE
+          - list [ref=e146]:
+            - listitem [ref=e147]: CI/CD with Docker, GitLab, Jenkins and SonarQube for code quality and security.
+            - listitem [ref=e148]: Project lead; serverless backends (Kotlin, Spring Boot) and React/TypeScript frontends.
+          - list [ref=e149]:
+            - listitem [ref=e150]: TypeScript
+            - listitem [ref=e151]: Python
+            - listitem [ref=e152]: AWS
+            - listitem [ref=e153]: Azure DevOps
+        - listitem [ref=e154]:
+          - heading "Software Engineer · Pipepredict GmbH" [level=3] [ref=e155]
+          - paragraph [ref=e156]: 08.2019 – 12.2021 · Darmstadt, DE
+          - list [ref=e157]:
+            - listitem [ref=e158]: Web development with React and Node.js; bachelor thesis on supervised ML for leak detection.
+          - list [ref=e159]:
+            - listitem [ref=e160]: React
+            - listitem [ref=e161]: TypeScript
+            - listitem [ref=e162]: Python
+            - listitem [ref=e163]: Machine Learning
+        - listitem [ref=e164]:
+          - heading "$ ls certs/" [level=3] [ref=e165]
+          - list [ref=e166]:
+            - listitem [ref=e167]:
+              - generic [ref=e168]: Certified Kubernetes Administrator
+              - generic [ref=e169]: The Linux Foundation · 08.2026
+            - listitem [ref=e170]:
+              - generic [ref=e171]: Certified STACKIT Cloud Engineer
+              - generic [ref=e172]: STACKIT · 05.2026
+            - listitem [ref=e173]:
+              - generic [ref=e174]: AWS Developer Associate
+              - generic [ref=e175]: AWS · 08.2022
+    - region "$ ./ai --workflow" [ref=e176]:
+      - heading "$ ./ai --workflow" [level=2] [ref=e177]
+      - generic [ref=e178]:
+        - paragraph [ref=e179]: "I plan, build and verify software with Claude Code and Antigravity every day. The part I own is the harness around the model: written rules, test gates and independent review, so I can stand behind the result."
+        - 'figure "$ MovieStudio, built with AI: a local-only app that turns a prompt into a video series on my own GPU. 21-second sample, sound on." [ref=e180]'
+      - generic [ref=e183]:
+        - generic [ref=e184]:
+          - term [ref=e185]: Claude Code
+          - definition [ref=e186]: Daily driver for agentic coding, refactors and reviews. Project rules, custom skills and sub-agents form the harness that encodes how I want work done.
+        - generic [ref=e187]:
+          - term [ref=e188]: Antigravity
+          - definition [ref=e189]: Agent-first IDE that runs under the same project rules as Claude Code. I use it for scoping interviews and planning before any code is written.
+        - generic [ref=e190]:
+          - term [ref=e191]: Agent Factory
+          - definition [ref=e192]: Multi-agent harness of architect, builder, verifier and tester. Acceptance criteria are written first and checked by live-runtime tests, so the builder never grades its own work.
+        - generic [ref=e193]:
+          - term [ref=e194]: Local models
+          - definition [ref=e195]: Ollama coding agents (Gemma, Qwen) and a ComfyUI media stack on a local GPU, run in a sandbox with scoped file and command tools.
+        - generic [ref=e196]:
+          - term [ref=e197]: MCP tooling
+          - definition [ref=e198]: Blender, DaVinci Resolve and 21st.dev connected to the agent harness for 3D, video and UI work.
+        - generic [ref=e199]:
+          - term [ref=e200]: LLMs in production
+          - definition [ref=e201]: "Architectural decision-maker for an LLM platform on Azure Foundry and StackIT: FastAPI service layer, Kubernetes, GitOps. M.Sc. thesis on LLM and RAG systems."
+      - heading "$ ls skills/" [level=3] [ref=e202]
+      - list [ref=e203]:
+        - listitem [ref=e204]: Agent harness engineering
+        - listitem [ref=e205]: Claude Code skills
+        - listitem [ref=e206]: Sub-agent design
+        - listitem [ref=e207]: Prompt and context engineering
+        - listitem [ref=e208]: Knowledge-graph context (graphify)
+        - listitem [ref=e209]: Agent evals and QA gates
+        - listitem [ref=e210]: impeccable
+        - listitem [ref=e211]: frontend-design
+        - listitem [ref=e212]: browser-qa
+        - listitem [ref=e213]: webapp-testing
+        - listitem [ref=e214]: ponytail
+        - listitem [ref=e215]: hyperframes
+        - listitem [ref=e216]: ffmpeg
+        - listitem [ref=e217]: blender-mcp
+        - listitem [ref=e218]: hf-cli
+      - paragraph [ref=e219]: This portfolio was built with Claude Code and ships with a typecheck, a Playwright test harness, bundle-size budgets and a dependency audit.
+    - region "$ ./scan --all projects/" [ref=e220]:
+      - heading "$ ./scan --all projects/" [level=2] [ref=e221]
+      - generic [ref=e222]:
+        - article [ref=e223]:
+          - generic [ref=e224]:
+            - heading "LLM-Infrastructure Delivery" [level=3] [ref=e225]
+            - generic [ref=e226]: ● FINDING
+          - paragraph [ref=e227]: $ scan ./llm-infrastructure-delivery · 02.2025 – now
+          - list [ref=e228]:
+            - listitem [ref=e229]: Platform lead for infrastructure and application integration.
+            - listitem [ref=e230]: Automated with GitOps, Kubernetes and Terraform on StackIT and Azure Foundry.
+          - list [ref=e231]:
+            - listitem [ref=e232]: Terraform
+            - listitem [ref=e233]: ArgoCD
+            - listitem [ref=e234]: Helm
+            - listitem [ref=e235]: GitHub Actions
+            - listitem [ref=e236]: Prometheus
+            - listitem [ref=e237]: Trivy
+            - listitem [ref=e238]: Renovate
+            - listitem [ref=e239]: SonarQube
+        - article [ref=e240]:
+          - generic [ref=e241]:
+            - heading "AI Approval System" [level=3] [ref=e242]
+            - generic [ref=e243]: ● FINDING
+          - paragraph [ref=e244]: $ scan ./ai-approval-system · 07.2025 – 03.2026
+          - list [ref=e245]:
+            - listitem [ref=e246]: Hardened Kubernetes, code-security automation and license management.
+            - listitem [ref=e247]: Design contributions that won customer architecture approval.
+          - list [ref=e248]:
+            - listitem [ref=e249]: Kubernetes
+            - listitem [ref=e250]: Terraform
+            - listitem [ref=e251]: Kustomize
+            - listitem [ref=e252]: Python
+            - listitem [ref=e253]: StackIT
+            - listitem [ref=e254]: IONOS
+        - article [ref=e255]:
+          - generic [ref=e256]:
+            - heading "Deutsche Bahn Billing System" [level=3] [ref=e257]
+            - generic [ref=e258]: ● FINDING
+          - paragraph [ref=e259]: $ scan ./deutsche-bahn-billing-system · 05.2024 – 06.2025
+          - list [ref=e260]:
+            - listitem [ref=e261]: Managed cost and scalability across several AWS accounts; on-call and incident response.
+            - listitem [ref=e262]: CloudFormation components held to SLAs.
+          - list [ref=e263]:
+            - listitem [ref=e264]: AWS
+            - listitem [ref=e265]: CloudFormation
+            - listitem [ref=e266]: CloudWatch
+            - listitem [ref=e267]: Grafana
+            - listitem [ref=e268]: ITSM
+        - article [ref=e269]:
+          - generic [ref=e270]:
+            - heading "HMP System" [level=3] [ref=e271]
+            - generic [ref=e272]: ● FINDING
+          - paragraph [ref=e273]: $ scan ./hmp-system · 08.2023 – 05.2024
+          - list [ref=e274]:
+            - listitem [ref=e275]: "Owned the architecture: Terraform, EKS, Helm and a fully automated CI/CD pipeline."
+            - listitem [ref=e276]: Encrypted, highly available multi-datacenter databases for GDPR.
+          - list [ref=e277]:
+            - listitem [ref=e278]: Kubernetes
+            - listitem [ref=e279]: Istio
+            - listitem [ref=e280]: Helm
+            - listitem [ref=e281]: Ansible
+            - listitem [ref=e282]: AWS EKS
+        - article [ref=e283]:
+          - generic [ref=e284]:
+            - heading "Smart Manufacturing Execution System" [level=3] [ref=e285]
+            - generic [ref=e286]: ● FINDING
+          - paragraph [ref=e287]: $ scan ./smart-manufacturing-execution-system · 01.2025 – 10.2025
+          - list [ref=e288]:
+            - listitem [ref=e289]: Full-stack IoT platform across AWS, Alibaba Cloud and on-prem.
+            - listitem [ref=e290]: MQTT messaging and Python data processing.
+          - list [ref=e291]:
+            - listitem [ref=e292]: Next.js
+            - listitem [ref=e293]: NestJS
+            - listitem [ref=e294]: Vue
+            - listitem [ref=e295]: Python
+            - listitem [ref=e296]: Raspberry Pi
+        - article [ref=e297]:
+          - generic [ref=e298]:
+            - heading "Sonepar E-commerce Mobile App" [level=3] [ref=e299]
+            - generic [ref=e300]: ● FINDING
+          - paragraph [ref=e301]: $ scan ./sonepar-e-commerce-mobile-app · 2021 – 2023
+          - list [ref=e302]:
+            - listitem [ref=e303]: "Led the POC phase: validated feasibility and set the roadmap with stakeholders."
+            - listitem [ref=e304]: "Owned DevOps: CI/CD on Docker, GitLab and Jenkins, plus SonarQube and Dependency-Track for code quality and vulnerability monitoring. Releases became repeatable, with fewer build failures."
+          - list [ref=e305]:
+            - listitem [ref=e306]: React Native
+            - listitem [ref=e307]: TypeScript
+            - listitem [ref=e308]: Jenkins
+            - listitem [ref=e309]: AWS
+            - listitem [ref=e310]: Android
+            - listitem [ref=e311]: SonarQube
+            - listitem [ref=e312]: Dependency-Track
+    - region "$ cat education.md" [ref=e313]:
+      - heading "$ cat education.md" [level=2] [ref=e314]
+      - article [ref=e315]:
+        - heading "M.Sc. Computer Science · University of Hagen" [level=3] [ref=e316]
+        - paragraph [ref=e317]: 2023 – 2026
+        - paragraph [ref=e318]: "Thesis: LLM and RAG systems in knowledge management"
+      - article [ref=e319]:
+        - heading "B.Sc. Computer Science · University of Applied Sciences Darmstadt" [level=3] [ref=e320]
+        - paragraph [ref=e321]: 2018 – 2021
+        - paragraph [ref=e322]: "Focus: unsupervised machine learning"
+      - heading "$ locale -a" [level=3] [ref=e323]
+      - list [ref=e324]:
+        - listitem [ref=e325]: English
+        - listitem [ref=e326]: German
+        - listitem [ref=e327]: Vietnamese
+        - listitem [ref=e328]: French (beginner)
+        - listitem [ref=e329]: Chinese (beginner)
+  - contentinfo "$ ./contact.sh" [ref=e330]:
+    - heading "$ ./contact.sh" [level=2] [ref=e331]
+    - paragraph [ref=e332]:
+      - link "Download CV (PDF)" [ref=e333] [cursor=pointer]:
         - /url: /Hieu_Le_CV.pdf
-      - link "LinkedIn" [ref=e313] [cursor=pointer]:
+      - link "LinkedIn" [ref=e334] [cursor=pointer]:
         - /url: https://www.linkedin.com/in/hieule148/
-      - link "lehieu.jo@gmail.com" [ref=e314] [cursor=pointer]:
+      - link "lehieu.jo@gmail.com" [ref=e335] [cursor=pointer]:
         - /url: mailto:lehieu.jo@gmail.com
-      - link "+84 8696 41612" [ref=e315] [cursor=pointer]:
+      - link "+84 8696 41612" [ref=e336] [cursor=pointer]:
         - /url: tel:+84869641612
-    - paragraph [ref=e316]: "built with: vanilla TS, three.js, zero third-party requests, strict CSP"
+    - paragraph [ref=e337]: "built with: qwen4:35B with claude harness, zero coding like a \"cave-man\", three.js, strict CSP and a lot of passions"
 ```
 
 # Test source

@@ -18,7 +18,7 @@ const btns = (extra = '') => `<p class="btns">
 const buttons = btns()
 
 // Fixed top bar: a section index plus the two contact actions that matter most, always one tap away.
-const BAR_LINKS: [string, string][] = [['ai', 'AI'], ['experience', 'Experience'], ['projects', 'Projects'], ['contact', 'Contact']]
+const BAR_LINKS: [string, string][] = [['top', 'Top'], ['pipeline', 'Pipeline'], ['experience', 'Experience'], ['ai', 'AI'], ['projects', 'Projects'], ['contact', 'Contact']]
 const bar = `<nav class="bar" aria-label="Sections"><div class="bar-in">
   <ul class="bar-nav">${BAR_LINKS.map(([id, t]) => `<li class="bar-${id}"><a href="#${id}">${t}</a></li>`).join('')}</ul>
   <p class="bar-act"><a class="bar-cv" href="${esc(cv)}" download>CV</a><a class="bar-mail" href="mailto:${esc(profile.email)}">Email</a></p>
@@ -31,16 +31,16 @@ const evidence = [
   'GDPR-compliant, encrypted, highly available multi-datacenter databases.',
 ]
 
-const hero = `<header class="hero panel">
+const hero = `<header id="top" class="hero panel">
   <p class="prompt"><span class="pr">$</span> whoami</p>
   <h1>${esc(profile.name)}</h1>
   <p class="title">${esc(profile.title)}</p>
   <p class="tag">${esc(profile.tagline)}<span class="cur" aria-hidden="true"></span></p>
   <p class="dim">pipeline: ${stages.map((s) => esc(s.label.toLowerCase())).join(' → ')}</p>
   ${btns('\n  <a class="btn" href="#ai">AI workflow</a>')}
-</header>
+</header>`
 
-<section id="ai" class="panel ai" aria-labelledby="h-ai">
+const aiSection = `<section id="ai" class="panel ai" aria-labelledby="h-ai">
   ${h2('h-ai', './ai --workflow')}
   <div class="ai-top">
     <p class="ai-lead">${esc(ai.lead)}</p>
@@ -75,7 +75,7 @@ const pipeline = `<section id="pipeline" class="scene" data-scene aria-labelledb
   <ol class="stage-list">${stages
     .map(
       (s, i) => `<li><b>STAGE ${i + 1}/${stages.length} · ${esc(s.label)}</b>${chips(s.tools)}
-      ${list([`Achieved: ${s.achieved}`, `Helps: ${s.helps}`, `Benefit: ${s.benefit}`])}</li>`,
+      ${list([`Achieved: ${s.achieved}`, `Value proposition: ${s.benefit}`])}</li>`,
     )
     .join('')}</ol>
   ${steps('ov-rail')}
@@ -85,7 +85,7 @@ const pipeline = `<section id="pipeline" class="scene" data-scene aria-labelledb
 
 const shield = `<section id="shield" class="scene" data-scene aria-labelledby="h-shield"><div class="stage">
   <div class="shield-card">
-    <p class="prompt"><span class="pr">$</span> trivy fs . &amp;&amp; kubectl hardening</p>
+    <p class="prompt"><span class="pr">$</span> workload hardening</p>
     <h2 id="h-shield">Security runs in the pipeline, on every change</h2>
     <ul class="ev">${evidence.map((t) => `<li><span class="ok">[PASS]</span> ${esc(t)}</li>`).join('')}</ul>
   </div>
@@ -99,13 +99,13 @@ const experience = `<section id="experience" class="panel" aria-labelledby="h-ex
       <path class="base" d="M2 0V100" /><path class="draw" pathLength="100" d="M2 0V100" /></svg>
     <ol class="tl">${jobs
       .map(
-        (j) => `<li class="job"><h3>${esc(j.role)} · ${esc(j.company)}</h3>
+        (j) => `<li class="job"${j.logo ? ` data-logo="${esc(j.logo)}"` : ''}><h3>${esc(j.role)} · ${esc(j.company)}</h3>
         <p class="dim">${esc(j.period)} · ${esc(j.place)}</p>${list(j.points)}${chips(j.tech)}</li>`,
       )
       .join('')}
       <li class="job"><h3><span class="pr">$</span> ls certs/</h3>
         <ul class="badges">${certs
-          .map((c) => `<li><b>${esc(c.name)}</b><span class="dim">${esc(c.by)} · ${esc(c.date)}</span></li>`)
+          .map((c) => `<li data-logo="${esc(c.logo)}"><b>${esc(c.name)}</b><span class="dim">${esc(c.by)} · ${esc(c.date)}</span></li>`)
           .join('')}</ul></li>
     </ol>
   </div></section>`
@@ -137,7 +137,8 @@ export function init(): void {
   const app = document.getElementById('app')
   if (!app) return
   document.documentElement.classList.add('js')
-  app.innerHTML = hero + pipeline + shield + experience + projectsHtml + educationHtml
+  // AI follows experience; the pipeline + shield pair stays right after the hero (the Observe -> shield flight needs them adjacent).
+  app.innerHTML = hero + pipeline + shield + experience + aiSection + projectsHtml + educationHtml
   app.insertAdjacentHTML('afterend', footer)
   app.insertAdjacentHTML('beforebegin', bar)
 
@@ -172,7 +173,7 @@ export function init(): void {
     segs.forEach((el, n) => el.classList.toggle('on', n <= i))
     ovO.replaceChildren(
       ...(
-        [['Achieved', s.achieved], ['Helps', s.helps], ['Benefit', s.benefit]] as const
+        [['Achieved', s.achieved], ['Value proposition', s.benefit]] as const
       ).map(([k, t], n) => {
         const row = document.createElement('div')
         row.className = k.toLowerCase()

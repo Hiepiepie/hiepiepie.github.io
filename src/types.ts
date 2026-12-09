@@ -28,6 +28,7 @@ export interface Frame {
  */
 export interface Scene {
   id: string // id of the page <section> that drives this scene
+  ink?: boolean // false: this scene does not want the fluid-ink backdrop while it is the only one on screen
   group: Group
   update(f: Frame): void
   dispose(): void // free geometries/materials

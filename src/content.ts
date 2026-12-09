@@ -9,58 +9,53 @@ export const profile = {
   cv: 'Hieu_Le_CV.pdf',
 }
 
-// DRAFT: the achieved / helps / benefit lines are written only from facts already in this file and the CV (no figures invented).
+// DRAFT: the achieved / benefit lines are written only from facts already in this file and the CV (no figures invented).
 // The author must confirm each one before it is treated as evidence (see PRODUCT.md).
-export interface Stage { id: string; label: string; demo: string; achieved: string; helps: string; benefit: string; tools: string[] }
+export interface Stage { id: string; label: string; demo: string; achieved: string; benefit: string; tools: string[] }
 export const stages: Stage[] = [
   {
     id: 'code', label: 'Code', demo: 'git push → pull request → review',
-    achieved: 'Built Python/FastAPI services between applications and the LLM, Kotlin/Spring Boot backends and React/TypeScript frontends.',
-    helps: 'Application code and the platform it runs on are designed together, not handed over.',
+    achieved: 'Built Python/FastAPI services between applications and the LLM, Kotlin/Spring Boot backends and React/TypeScript frontends. Application code and the platform it runs on are designed together, not handed over.',
     benefit: 'An LLM system in production on Azure Foundry and StackIT, behind a FastAPI service layer.',
     tools: ['Python', 'FastAPI', 'TypeScript', 'Kotlin', 'Spring'],
   },
   {
     id: 'build', label: 'Build', demo: 'docker build → image tagged → pushed',
-    achieved: 'Automated the image lifecycle from build to provisioning in Docker and Kubernetes, with CI/CD on GitLab, Jenkins and GitHub Actions.',
-    helps: 'The pipeline produces every release, so every build takes the same path.',
+    achieved: 'Automated the image lifecycle from build to provisioning in Docker and Kubernetes, with CI/CD on GitLab, Jenkins and GitHub Actions. The pipeline produces every release, so every build takes the same path.',
     benefit: 'Repeatable releases. On the Sonepar app, the Jenkins and GitLab pipelines also cut build failures.',
     tools: ['Docker', 'GitHub Actions', 'GitLab CI', 'Jenkins'],
   },
   {
     id: 'scan', label: 'Scan', demo: 'trivy image → finding → patched, gate passes',
-    achieved: 'Put Trivy and SonarQube on every build, automated code-security and license checks, and added Renovate, KMS-backed encryption and managed secrets.',
-    helps: 'Checks run on every change, not at the end. Nothing sensitive lives in git.',
+    achieved: 'Put Trivy and SonarQube on every build, automated code-security and license checks, and added Renovate, KMS-backed encryption and managed secrets. Checks run on every change, not at the end, and nothing sensitive lives in git.',
     benefit: 'Vulnerable images and code stop at the gate, before they reach a cluster.',
     tools: ['Trivy', 'SonarQube', 'Renovate', 'KMS', 'Secret management'],
   },
   {
     id: 'deploy', label: 'Deploy', demo: 'argocd sync → rolling update, replica by replica',
-    achieved: 'Delivered hardened Kubernetes through GitOps (ArgoCD, Helm, Kustomize), with Terraform for infrastructure on StackIT, Azure and AWS.',
-    helps: 'Git is the source of truth: every change to an environment is reviewed, versioned and reproducible.',
+    achieved: 'Delivered hardened Kubernetes through GitOps (ArgoCD, Helm, Kustomize), with Terraform for infrastructure on StackIT, Azure and AWS. Git is the source of truth: every change to an environment is reviewed, versioned and reproducible.',
     benefit: 'Design contributions won customer architecture approval for the AI Approval System.',
     tools: ['Terraform', 'Helm', 'Kustomize', 'ArgoCD', 'GitOps'],
   },
   {
     id: 'run', label: 'Run', demo: 'pod crashes → Kubernetes recreates it',
-    achieved: 'Owned the EKS architecture (Helm, Istio) and ran cloud environments on StackIT and Azure for a German administration.',
-    helps: 'Encrypted, highly available multi-datacenter databases that meet GDPR.',
+    achieved: 'Owned the EKS architecture (Helm, Istio) and ran cloud environments on StackIT and Azure for a German administration. Databases are encrypted, highly available across multiple datacenters and meet GDPR.',
     benefit: 'Highly available platforms across AWS, Azure and StackIT, with GDPR-compliant data.',
     tools: ['Kubernetes', 'Istio', 'AWS EKS', 'Azure', 'StackIT'],
   },
   {
     id: 'observe', label: 'Observe', demo: 'metric spikes → alert fires → on-call',
-    achieved: 'Ran monitoring and logging on Prometheus, Grafana and ELK, plus on-call and incident response for the Deutsche Bahn billing system.',
-    helps: 'Alerts and dashboards show platform state, and on-call acts on them.',
+    achieved: 'Ran monitoring and logging on Prometheus, Grafana and ELK, plus on-call and incident response for the Deutsche Bahn billing system. Alerts and dashboards show platform state, and on-call acts on them.',
     benefit: 'Components held to their SLAs, with AWS cost and scalability managed across several accounts.',
     tools: ['Prometheus', 'Grafana', 'ELK', 'Promtail'],
   },
 ]
 
-export interface Job { company: string; role: string; place: string; period: string; points: string[]; tech: string[] }
+// `logo` keys a drawing in scenes/logos-data.ts; it is shown beside the card on hover.
+export interface Job { company: string; role: string; place: string; period: string; points: string[]; tech: string[]; logo?: string }
 export const jobs: Job[] = [
   {
-    company: 'Capgemini SE', role: 'Senior Platform Engineer', place: 'Düsseldorf, DE', period: '07.2025 – now',
+    company: 'Capgemini SE', role: 'Senior Platform Engineer', place: 'Düsseldorf, DE', period: '07.2025 – now', logo: 'capgemini',
     points: [
       'Hybrid backend/platform engineer on projects for a German administration.',
       'Run the cloud environments (StackIT, Azure Foundry) and make the architecture decisions for the LLM system.',
@@ -69,7 +64,7 @@ export const jobs: Job[] = [
     tech: ['Kubernetes', 'Terraform', 'Trivy', 'KMS', 'GitOps', 'Istio', 'Azure Foundry'],
   },
   {
-    company: 'Haeger Consulting GmbH', role: 'Platform Engineer', place: 'Bonn, DE', period: '08.2023 – 06.2025',
+    company: 'Haeger Consulting GmbH', role: 'Platform Engineer', place: 'Bonn, DE', period: '08.2023 – 06.2025', logo: 'haeger',
     points: [
       'AWS infrastructure as code (CloudFormation, Terraform) on EKS with Helm.',
       'Automated image build to provisioning lifecycle in Docker and Kubernetes.',
@@ -78,7 +73,7 @@ export const jobs: Job[] = [
     tech: ['Terraform', 'Kubernetes', 'GitOps', 'AWS EKS', 'ECS', 'IAM'],
   },
   {
-    company: 'Materna Information & Communications SE', role: 'Cloud Engineer', place: 'Frankfurt, DE', period: '11.2021 – 08.2023',
+    company: 'Materna Information & Communications SE', role: 'Cloud Engineer', place: 'Frankfurt, DE', period: '11.2021 – 08.2023', logo: 'materna',
     points: [
       'CI/CD with Docker, GitLab, Jenkins and SonarQube for code quality and security.',
       'Project lead; serverless backends (Kotlin, Spring Boot) and React/TypeScript frontends.',
@@ -86,7 +81,7 @@ export const jobs: Job[] = [
     tech: ['TypeScript', 'Python', 'AWS', 'Azure DevOps'],
   },
   {
-    company: 'Pipepredict GmbH', role: 'Software Engineer', place: 'Darmstadt, DE', period: '08.2019 – 12.2021',
+    company: 'Pipepredict GmbH', role: 'Software Engineer', place: 'Darmstadt, DE', period: '08.2019 – 12.2021', logo: 'pipepredict',
     points: ['Web development with React and Node.js; bachelor thesis on supervised ML for leak detection.'],
     tech: ['React', 'TypeScript', 'Python', 'Machine Learning'],
   },
@@ -130,9 +125,9 @@ export const projects: Project[] = [
 ]
 
 export const certs = [
-  { name: 'Certified Kubernetes Administrator', by: 'The Linux Foundation', date: '08.2026' },
-  { name: 'Certified STACKIT Cloud Engineer', by: 'STACKIT', date: '05.2026' },
-  { name: 'AWS Developer Associate', by: 'AWS', date: '08.2022' },
+  { name: 'Certified Kubernetes Administrator', by: 'The Linux Foundation', date: '08.2026', logo: 'kubernetes' },
+  { name: 'Certified STACKIT Cloud Engineer', by: 'STACKIT', date: '05.2026', logo: 'stackit' },
+  { name: 'AWS Developer Associate', by: 'AWS', date: '08.2022', logo: 'aws' },
 ]
 
 export const education = [
