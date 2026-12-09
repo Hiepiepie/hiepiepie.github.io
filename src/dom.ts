@@ -7,7 +7,8 @@ const chips = (a: string[]) => `<ul class="chips">${a.map((t) => `<li>${esc(t)}<
 const list = (a: string[]) => `<ul class="pts">${a.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
 const h2 = (id: string, cmd: string) => `<h2 id="${id}" class="hd"><span class="pr">$</span> ${esc(cmd)}</h2>`
 
-const cv = import.meta.env.BASE_URL + profile.cv
+const base = import.meta.env.BASE_URL
+const cv = base + profile.cv
 const tel = profile.phone.replace(/[^+\d]/g, '')
 const btns = (extra = '') => `<p class="btns">
   <a class="btn primary" href="${esc(cv)}" download>Download CV (PDF)</a>${extra}
@@ -41,7 +42,15 @@ const hero = `<header class="hero panel">
 
 <section id="ai" class="panel ai" aria-labelledby="h-ai">
   ${h2('h-ai', './ai --workflow')}
-  <p class="ai-lead">${esc(ai.lead)}</p>
+  <div class="ai-top">
+    <p class="ai-lead">${esc(ai.lead)}</p>
+    <figure class="ai-demo">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="${esc(base + ai.demo.poster)}" aria-describedby="ai-demo-cap">
+        <source src="${esc(base + ai.demo.src)}" type="video/mp4" />
+      </video>
+      <figcaption id="ai-demo-cap"><span class="pr">$</span> ${esc(ai.demo.caption)}</figcaption>
+    </figure>
+  </div>
   <dl class="ai-rows">${ai.stack
     .map((r) => `<div class="ai-row"><dt>${esc(r.tool)}</dt><dd>${esc(r.how)}</dd></div>`)
     .join('')}</dl>

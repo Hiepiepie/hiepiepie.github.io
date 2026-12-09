@@ -157,5 +157,11 @@ export const ai = {
     'Agent harness engineering', 'Claude Code skills', 'Sub-agent design', 'Prompt and context engineering', 'Knowledge-graph context (graphify)', 'Agent evals and QA gates',
     'impeccable', 'frontend-design', 'browser-qa', 'webapp-testing', 'ponytail', 'hyperframes', 'ffmpeg', 'blender-mcp', 'hf-cli',
   ],
+  // Files live in public/. The 10 MB mp4 is never fetched until the visitor presses play (preload="none").
+  demo: {
+    src: 'brag.mp4',
+    poster: 'brag-poster.jpg',
+    caption: 'MovieStudio, built with AI: a local-only app that turns a prompt into a video series on my own GPU. 21-second sample, sound on.',
+  },
   proof: 'This portfolio was built with Claude Code and ships with a typecheck, a Playwright test harness, bundle-size budgets and a dependency audit.',
 }
